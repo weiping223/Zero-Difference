@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\geometry{margin=2.5cm}\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{criterion}[theorem]{Criterion}
+\newtheorem{principle}[theorem]{Principle}
+
+\renewcommand{\proofname}{Proof}
+
+\title{Zero Difference: The Internal Structure of Zero, Extension over No-Solution Regions, and Difference-Tower Readings}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical analysis stops at equations with no solution ($a=0,\ b\ne C$; discriminant $\Xi<0$). The present paper accepts this decision and, at the classical stopping point, retains the zero difference as an object with internal structure and continues to read it.
+
+(i) \textbf{Two-layer definitions and one coincidental match}. The parameter-layer zero difference is $n=C-b$, and the discriminant-layer root difference is $\Delta_2 n=\sqrt{\Xi}$. In the intersection problem of $y=x^2+1$ and $y=\alpha x+\beta$, the intersection spacing $d=x_2-x_1=\sqrt{\delta}$ is the real branch of $\Delta_2 n$. This is a numerical match in a single special case; a strong identification requires a functor, which is not constructed here, and the open problem of the relation between the two difference towers remains open.
+
+(ii) \textbf{Well-definedness of layer number and difference-tower readings}. Using the exact iff criterion of Petkov\v{s}ek--Zakraj\v{s}ek, the layer decomposition is unique if and only if the probe sequence is not a geometric interleaving. The difference-tower reading $s_0=(\Delta^2d)^2/(\Delta^3d\cdot\Delta d)$ takes the rigid value $(\alpha-1)/(\alpha-2)$ under smooth separation ($\alpha=2/3$ gives $1/4$, unchanged by slow modulation). Under nonsmooth separation $d=|t-t^*|^\gamma$, $s_0=F(\alpha,\text{smoothness},\text{alignment})$: a cusp on a node with the window starting at the cusp gives $\approx0.5355$; shifting the window by one cell gives $\approx0.3654$; a half-cell shift with the window shifted right gives $\approx0.4049$; a symmetric half-cell window gives $\Delta d=0$ and a divergent reading; a $0.3$-cell offset with the window starting at the cusp gives $\approx-0.6163$ (a sign change). Nonsmooth behavior depends on alignment (the two parameters of cusp offset and window start), and the value varies with the configuration. Thus $s_0$ is jointly determined by exponent, smoothness, and alignment and encodes their joint information.
+
+(iii) \textbf{$s_0$ on the imaginary branch is a branch invariant}. Let $d$ lie on the real branch and $i\,d$ on the imaginary branch ($\Xi$ changes sign). The difference operator is real-linear, so $\Delta^k(i\,d)=i\,\Delta^k d$; the numerator and denominator of $s_0$ each contain $i^2=-1$, which cancels, giving $s_0(i\,d)=s_0(d)=(\alpha-1)/(\alpha-2)$. Hence $s_0$ is a branch invariant; the carrier of branch information is the phase of $\Delta_2 n$ itself or the phase structure of $\Delta^j d$, an intrinsic cost of $s_0$ as a ratio.
+
+\textbf{Framework outlook} (listed separately from (i)--(iii) as prospective content): the global identity $(\Delta_2 n)^2=\Xi$; the branch-point jet uniquely determines cross-region extension; extension cohomology measures the splicing obstruction over no-solution regions; virtual-zero solutions at a no-solution point are stratified by order $k\in\{0,1,2,\infty\}$, and only the order-$\infty$ class (image lock) is registered without a solution.
+
+\textbf{General principle}: all classical tools (the difference operator, Newton's forward formula, Puiseux expansion, cohomology, blow-up) are available, but each is used by extension: it is characterized by what it measures in the no-solution region, and the paper is positioned as a reading system in mutual comparison with classical analysis.
+
+\medskip
+\noindent\textbf{Keywords:} zero difference; difference tower; no-solution region; extended use; internal entry; uniqueness of layer number; separation dynamics; imaginary branch; alignment condition
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+The classical attitude toward a no-solution region is decision followed by termination: the linear equation $ax+b=C$ is declared unsolvable when $a=0,\ b\ne C$, and the simultaneous discriminant $\Xi<0$ declares that there are no real intersections; the decision itself ends the process, and the classical task is complete once the decision is made. This is exactly the scope of the classical tools: their duty is to decide existence and structure on the solvable side and then stop. The present paper accepts this decision and asks: \textbf{after the decision terminates, does the zero difference itself still carry readable internal structure?}
+
+The standard discussion of the linear equation $ax+b=C$ is
+\[
+a\ne0:\ x=\frac{C-b}{a};\qquad
+a=0,\ b=C:\ x\ \text{arbitrary};\qquad
+a=0,\ b\ne C:\ \text{no solution}.
+\]
+The quadratic case is analogous: $\Xi>0$ gives two real intersections, $\Xi=0$ gives tangency (one real solution of multiplicity two), and $\Xi<0$ gives no real intersection. These two kinds of “no solution” are usually excluded from further study.
+
+The position of this paper is: \textbf{the zero difference is in mutual comparison with classical analysis and retains solvable-side information at no-solution points}. Concretely:
+
+\begin{enumerate}
+\item Classical analysis stops at $a=0,\ b\ne C$ (and at $\Xi<0$); this paper retains the zero difference as a structural coordinate internal to the zero point;
+\item External quantities (the solution $x=n/a$, the real-branch intersection spacing $d$) break at the degeneration, and the break point itself is the internal entry of the zero point; the tangency point belongs to the solvable side (one real solution of multiplicity two) and lies on the other side of this entry;
+\item The difference tower $\Delta^k n_i$ is an internal reading; the $s_0$ in separation dynamics is the difference-tower reading of the zero difference at a critical break, listed alongside the internal readings without being mixed with them.
+\end{enumerate}
+
+\begin{principle}[Extended use of classical tools]\label{pri:extend}
+The difference operator, Newton's forward formula, the Petkov\v{s}ek--Zakraj\v{s}ek criterion, Puiseux expansion, cohomology, and blow-up used below are classical tools, but all are \textbf{characterized by extended use}: they are located by what they measure in the no-solution region ($a=0$ or $\Xi<0$), rather than by the side on which they were originally defined in classical theory. The emphasis stays on the zero difference, and does not slide to its modulus $S=|\Delta_2 n|$ or to the solution $x=n/a$.
+\end{principle}
+
+\textbf{Scope}. The main field of this paper is the \textbf{two-layer no-solution region}: the parameter layer $a=0,\ b\ne C$ (linear family) and the discriminant layer $\Xi<0$ (curve--line family). The two layers have separate definitions: the former is the denominator degeneration of the solution $x=n/a$, and the latter is the departure of the root difference $\Delta_2 n=\sqrt\Xi$ from the real axis; they meet on the same object through the special case $d=\sqrt\delta$ of Proposition~\ref{prop:unify}. The degeneration points $a=0$ and $\Xi=0$ serve only as branch points and limiting references, and are not used as approximations to the solvable side. The solvable side ($\Xi>0$, real roots, multiplicities, chamber topology) belongs to classical territory, and the scope of this paper ends at the two no-solution layers; results on that side appear in Appendix~\ref{app:beyond} for comparison only. Research beyond the boundary can still yield new results, and this paper keeps it as a comparison.
+
+After the A$_1$, A$_2$ classifications of singularity theory were established, the proofs of many theorems consist of computing invariants and bifurcation behavior. The standard for a decision theorem lies in its content; the proof method belongs to the implementation layer.
+
+\section{Notation}\label{sec:notation}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.60\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\Delta$ & Difference operator: $\Delta f_i:=f_{i+1}-f_i$ (operator only) \\
+$\Xi$ & Simultaneous discriminant $\Xi(\alpha,\beta)=b^2-4ac$ \\
+$\delta$ & A-slice discriminant $\delta=\Xi\big|_{\alpha=\beta=0}$ \\
+$n_i$ & Parameter-layer zero-difference value $C_i-b_i$ \\
+$\Delta n_i$ & Sequence difference (\textbf{the subscript $i$ is mandatory}) \\
+$\Delta^k n_i$ & $k$-fold iteration of the sequence difference \\
+$\Delta_2 n$ & Geometric-layer root difference $\sqrt{\Xi}$ (\textbf{no sequence subscript}) \\
+$d$ & The real-branch \textbf{sequence} obtained by setting $d:=\Delta_2 n$, used in Sections~\ref{sec:separation}, \ref{sec:nonsmooth}, and \ref{sec:imaginary} (separation dynamics); the imaginary branch is denoted $i\,d$, another \textbf{side} of the same sequence notation \\
+$S=|\Delta_2 n|$ & Separation value (modulus of the root difference; a derived quantity) \\
+$S_{\rm alg}=2\sqrt{|\delta|}$ & Algebraic separation value (square-root law) \\
+$S_{\rm eucl}=|\Xi|/\kappa$ & Euclidean separation value (linear law, $\kappa=4\sqrt{1+\alpha^2}$) \\
+$\alpha,\ \beta$ & Slope and intercept of the line $y=\alpha x+\beta$ (\textbf{$k,m$ permanently forbidden}) \\
+$m$ & Layer number (internal side only; not mixed with the intercept) \\
+$q_j$ & Layer base \\
+$\lambda$ & Probe rate \\
+$p$ & Re-order in the no-solution case $|\Delta_2 n|\sim|\delta|^{1/p}$ \\
+$s_0$ & Difference-tower reading $(\Delta^2 d)^2/(\Delta^3 d\cdot\Delta d)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Four hard rules}:
+(1) A subscript-free $\Delta n$ is never written: sequence differences are $\Delta n_i$ (the $i$ is mandatory), and the root difference is $\Delta_2 n$;
+(2) $\Delta$ serves only as the difference operator, and the discriminant is written only as $\Xi$;
+(3) line parameters are always $\alpha,\beta$, and $\boldsymbol{k,m}$ are permanently forbidden—$k$ is the difference order and $m$ is the layer number, so writing the intercept as $m$ collides with the layer number;
+(4) $d$ denotes only the real branch of $\Delta_2 n$ ($\Xi>0$), the imaginary branch is written $i\,d$, and across $\Xi=0$ one uses $\Delta_2 n$ or $S$.
+
+\textbf{Terminology dictionary} (fixed throughout; no renaming):
+\begin{itemize}
+\item \emph{zero difference} (general term): includes the parameter layer $n_i=C_i-b_i$ and the discriminant-layer root difference $\Delta_2 n=\sqrt\Xi$;
+\item \emph{root difference}: specifically $\Delta_2 n=\sqrt\Xi$, without a sequence subscript;
+\item \emph{separation value}: $S=|\Delta_2 n|$, the modulus of the root difference, a derived quantity, \textbf{not the subject};
+\item \emph{real branch / imaginary branch}: $d=\sqrt\Xi\,|_{\Xi>0}\in\mathbb R$ and $i\,d=\sqrt\Xi\,|_{\Xi<0}\in i\mathbb R$, two side notations for the same $\Delta_2 n$, corresponding to one quantity;
+\item \emph{difference-tower reading}: $s_0=(\Delta^2d)^2/(\Delta^3d\cdot\Delta d)$, defined only for sequences (with step $h$).
+\end{itemize}
+
+\section{Zero Difference: Two-Layer Definitions and One Coincidental Match}\label{sec:def}
+
+\begin{definition}[Parameter-layer zero difference]\label{def:param}
+For the family of equations $E_i:\ a_ix+b_i=C_i$, set $\Delta^0n_i:=n_i:=C_i-b_i$. When $a_i\ne0$, $n_i=a_ix_i$; when $a_i=0$, the equation degenerates to $0\cdot x_i=n_i$.
+\end{definition}
+
+\begin{definition}[Discriminant-layer root difference]\label{def:disc}
+For a curve $\mathcal Q$ and a family of lines $\ell$, elimination gives a quadratic equation with discriminant $\Xi$. Define the root difference
+\[
+\Delta_2 n:=\sqrt{\Xi},\qquad\text{equivalently}\qquad(\Delta_2 n)^2=\Xi.
+\]
+For $\Xi>0$, $\Delta_2 n\in\mathbb R$ is the spacing of the two real intersections; for $\Xi<0$, $\Delta_2 n\in i\mathbb R$; for $\Xi=0$, $\Delta_2 n=0$.
+\end{definition}
+
+\begin{proposition}[One coincidental match]\label{prop:unify}
+Take $C:y=x^2+1$ and $L:y=\alpha x+\beta$. The intersections satisfy $x^2-\alpha x+(1-\beta)=0$, with $\delta=\alpha^2-4(1-\beta)$. The spacing of the two intersections is
+\[
+d=x_2-x_1=\sqrt{\delta}=\Delta_2 n\big|_{\text{real branch}}.
+\]
+That is, in this special case the intersection spacing $d$ equals the real branch of the root difference $\Delta_2 n$.
+\end{proposition}
+\begin{proof}
+By Vieta's formulas $x_1+x_2=\alpha$ and $x_1x_2=1-\beta$, hence $d^2=(x_1+x_2)^2-4x_1x_2=\alpha^2-4(1-\beta)=\delta$.
+\end{proof}
+
+\begin{remark}[Identification strength: a coincidental match only]\label{rem:weak-ident}
+Proposition~\ref{prop:unify} gives a numerical match in one special case: $d=\sqrt\delta$. Whether the “parameter-layer difference tower $\Delta^k n_i$” and the “discriminant-layer root difference $\Delta_2 n$” are two projections of the same operator requires a functor $F:\mathsf{parameter\ tower}\to\mathsf{discriminant\ tower}$ preserving layer structure and giving a translation theorem; that functor is not constructed here. What is registered here is “a numerical match in one special case,” and the proof of “two layers unified” is left for later. The open problem of the relation between the two $s_0$ towers remains open.
+\end{remark}
+
+\begin{remark}[Derived status of the separation value]\label{rem:secondary}
+$S:=|\Delta_2 n|$ is the modulus of the root difference and is derived: taking the modulus discards the conjugate phase and the identity of the two roots.
+\end{remark}
+\section{Difference Tower and Internal Layering}\label{sec:tower}
+
+\begin{definition}[Difference tower]\label{def:tower}
+For a sequence $n_i$,
+\[
+\Delta^0 n_i:=n_i,\qquad \Delta^{k+1}n_i:=\Delta^k n_{i+1}-\Delta^k n_i.
+\]
+Equivalently, $\Delta^k n_i=\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}n_{i+j}$.
+\end{definition}
+
+\begin{proposition}[Decomposition]\label{prop:decomp}
+$\Delta^k n_i=\Delta^k C_i-\Delta^k b_i$.
+\end{proposition}
+
+\begin{proposition}[Annihilation]\label{prop:annihilate}
+If $n_i$ is a polynomial of degree $d$ in $i$, then $\Delta^{d+1}n_i\equiv0$ and $\Delta^d n_i\equiv d!\,(\text{leading coefficient})$.
+\end{proposition}
+
+\begin{theorem}[Newton forward formula]\label{thm:newton}
+$n_{i+j}=\sum_{k=0}^{j}\binom{j}{k}\Delta^k n_i$. The window $(n_i,\dots,n_{i+k})$ and $(\Delta^0n_i,\dots,\Delta^kn_i)$ are in bijection.
+\end{theorem}
+
+\begin{corollary}[Independence of orders]\label{cor:indep}
+The operators $\Delta^0,\Delta^1,\Delta^2,\dots$ are linearly independent.
+\end{corollary}
+
+\begin{remark}[Standardness]\label{rem:standard}
+Propositions~\ref{prop:decomp}--\ref{cor:indep} are standard results of finite-difference calculus. Their role is to provide carriers of internal quantities for the later sections. Under Principle~\ref{pri:extend}, the difference operator is used here by extension: to read layering information from the whole-layer structure of a sequence.
+\end{remark}
+
+\begin{remark}[Stopping layer left unfixed]\label{rem:stop-open}
+The difference tower can be stripped layer by layer indefinitely, and this paper sets no termination layer. The finite $k$ used throughout reaches only the third order ($s_0$ is built solely from $\Delta d,\Delta^2d,\Delta^3d$ and is naturally local, so no stopping layer is needed), and no convention of “stopping at a certain layer” is involved. The stopping criterion in the general case (where to stop, whether it depends on the reading, and whether a consistent stopping layer exists) is not treated here and is registered as open problem~\ref{item:stop}, to be discussed once the tower structure is further developed.
+\end{remark}
+
+\section{Internal and External Quantities: Entry and Branch-Point Reference}\label{sec:internal}
+
+\begin{criterion}[Internal/external criterion]\label{cri:internal}
+Let $q$ be a quantity on a family of equations (or curve--line families), with parameters including $a$ (or $\Xi$).
+\begin{itemize}
+\item $q$ is an \textbf{internal quantity} if it is defined and takes a value at the degeneration ($a=0$ / $\Xi=0$);
+\item $q$ is an \textbf{external quantity} if it diverges or breaks at the degeneration.
+\end{itemize}
+\end{criterion}
+
+\begin{proposition}\label{prop:list}
+Under Criterion~\ref{cri:internal}:
+\begin{enumerate}
+\item $n_i=C_i-b_i$ and $\Delta^k n_i$ ($k\ge0$): internal quantities;
+\item $\Delta_2 n=\sqrt{\Xi}$: internal quantity (pure imaginary for $\Xi<0$, legitimate in itself);
+\item $x_i=n_i/a_i$: external quantity (breaks at $a=0$);
+\item the real-branch intersection spacing $d=\sqrt\delta$ ($\delta>0$): external quantity (tends to zero as $\delta\to0^+$, leaves the real axis for $\delta<0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Internal entry and branch-point reference]\label{rem:entry}
+Two positions must be distinguished:
+\begin{itemize}
+\item \textbf{Internal entry}: the value $n=C-b$ at the parameter layer $a=0$. This is the break point of the external quantity $x=n/a$ and the definition point of the zero difference $n$.
+\item \textbf{Branch-point reference}: the discriminant layer $\Xi=0$ is the branch point of the root difference $\Delta_2 n=\sqrt{\Xi}$, used only as a reference for Puiseux extension; the internal entry lies at the parameter degeneration $a=0$ (see Remark~\ref{rem:entry}). Tangency ($\Xi=0$ with real roots) belongs to the classical side.
+\end{itemize}
+The $d\to0$ in separation dynamics is the break of an external quantity at a critical point, and its difference-tower reading (Section~\ref{sec:separation}) is a new classical-side computation, listed alongside the internal entry without mixing.
+\end{remark}
+
+\section{A Precise Criterion for Well-Definedness of Layer Number}\label{sec:criterion}
+
+Let the probe sequence be a C-finite sequence $x_i=\sum_{j=1}^{m}B_j q_j^i$ (the $q_j$ are distinct and nonzero); the layer number is the number of modes $m$.
+
+\begin{theorem}[Uniqueness criterion for layer number]\label{thm:unique}
+The following three conditions are equivalent:
+\begin{enumerate}
+\item[(a)] The layer decomposition of $x$ is unique: $m$ and the $q_j$ (hence the $B_j$) are uniquely determined by the data;
+\item[(b)] $1/x_i$ is not C-recursive;
+\item[(c)] $x$ is not an interleaving of geometric sequences (for any period $p\ge1$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(b)$\iff$(c): direct application of the exact iff of Petkov\v{s}ek--Zakraj\v{s}ek; the original statement is “$a$ and $1/a$ are simultaneously C-recursive $\iff$ $a$ is an interleaving of one or more geometric sequences” (the definition of C-recursive is Definition~1 of the original; theorem numbering and source are in reference~\cite{PZ}). The original “interleaving” allows several geometric sequences and has the same meaning as (c) here.
+
+(c)$\implies$ negation of (a): if $x$ is a geometric interleaving, it can be read both as a sum of $m$ terms and as an interleaving of period $p$ with bases $q_j^p$; the two readings give different layer numbers.
+
+Negation of (c)$\implies$(a): if $x$ is not a geometric interleaving, the minimal-order constant-coefficient recurrence is unique (after monic normalization), the characteristic roots (the $q_j$) are unique, and the nonzero Vandermonde determinant gives unique $B_j$.
+\end{proof}
+
+\begin{proposition}[Numerical verification]\label{prop:data}
+Berlekamp--Massey rational exact arithmetic:
+\begin{enumerate}
+\item $x_i=2^i+3^i+5^i$: the linear complexity of $x$ is constantly $3$; the complexity of $1/x_i$ grows with length ($n=5,7,9,11,13$ gives $3,4,5,6,7$). Thus $1/x$ is not C-finite, the layer decomposition is unique, and $m=3$.
+\item $z_i=3^i+\frac12(-3)^i$: the complexities of $z$ and $1/z$ are both constantly $2$, falling inside the iff class, and the layer number is non-unique.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Positioning]\label{rem:PZ-position}
+Theorem~\ref{thm:unique} uses the PZ iff to pin down the boundary: the layer number is a well-defined invariant if and only if the probe is not a geometric interleaving. The dividing line between the two sides lies in whether the reading is unique.
+\end{remark}
+
+\section{Separation Dynamics: $s_0$ on the Real Branch}\label{sec:separation}
+
+\subsection{Separation picture and dual scales}
+
+Continue with the setup of Proposition~\ref{prop:unify}: $C:y=x^2+1$, $L:y=\alpha x+\beta$, $\delta=\alpha^2-4(1-\beta)$, $d=\sqrt\delta$ (real branch). For $\delta>0$ there are two real intersections, for $\delta=0$ a tangency, and for $\delta<0$ no real intersection (then the root difference $\Delta_2 n\in i\mathbb R$; see Section~\ref{sec:imaginary}).
+
+\begin{remark}[Algebraic and Euclidean separation values]\label{rem:dual-scale}
+$d=\sqrt\delta$ is the algebraic separation value (square-root law). The Euclidean separation value (the shortest distance from the line to the curve) for $y=x^2$ and $y=\alpha x+\beta$ is
+\[
+S_{\rm eucl}=\frac{|\Xi|}{4\sqrt{1+\alpha^2}}\qquad(\text{linear in }|\Xi|),
+\]
+determined jointly by curvature and normal projection, with $\kappa=4\sqrt{1+\alpha^2}$ explicit. The two scales are not interchangeable: the $s_0$ in this section belongs exclusively to the algebraic side.
+\end{remark}
+
+\subsection{Force-law exponents}
+
+Treating $t$ as time, $d(t)=\sqrt{t^2-4}$. The acceleration is
+\[
+a=\frac{d^2d}{dt^2}=-\frac{4}{(t^2-4)^{3/2}}=-\frac{4}{d^3}.
+\]
+In general, if $d\sim u^\alpha$ ($u=t-t^*$), then $a\sim d^{(\alpha-2)/\alpha}$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Geometry & $\alpha$ & $a\sim d^p$ & $p=(\alpha-2)/\alpha$ \\
+\midrule
+Fold $A_1$ ($y=x^2$, linear parameter) & $1/2$ & $d^{-3}$ & $-3$ \\
+Non-transverse $A_2$ ($y=x^3$, $t^2$ parameter) & $2/3$ & $d^{-2}$ & $-2$ \\
+Cusp $A_2$ ($y=x^3$, linear parameter) & $1/3$ & $d^{-5}$ & $-5$ \\
+\bottomrule
+\end{tabular}
+\caption{Force-law exponent table (standard content of classical singularity theory; see Appendix~\ref{app:force})}
+\label{tab:force}
+\end{table}
+
+\subsection{The difference-tower reading $s_0$}
+
+\begin{definition}\label{def:s0}
+For the sequence $d_i=d(t_i)$, define the difference-tower reading
+\[
+s_0:=\frac{(\Delta^2d)^2}{\Delta^3d\cdot\Delta d}.
+\]
+\end{definition}
+
+\begin{proposition}[Rigidity in the smooth case]\label{prop:s0-alpha}
+If $d(t)\sim u^\alpha$ and $d$ is smooth near $u=0$ (one-sided power law), then
+\[
+s_0=\frac{\alpha-1}{\alpha-2}.
+\]
+\end{proposition}
+\begin{proof}
+The leading terms of the successive differences are $\Delta^jd_i\sim\alpha(\alpha-1)\cdots(\alpha-j+1)u^{\alpha-j}h^j$; substituting into Definition~\ref{def:s0}, both $\alpha$ and $h$ cancel.
+\end{proof}
+
+\begin{theorem}[Rigidity in the smooth case: slow modulation cannot change it]\label{thm:rigid}
+Let $d(t)=t^{2/3}w(t)$ with $w$ slowly varying ($w'/w=o(1/t)$) and $d\to0$. Then $s_0\to1/4$, independently of the specific form of $w$.
+\end{theorem}
+\begin{proof}
+The leading terms are $d'\sim\tfrac23t^{-1/3}w$, $d''\sim-\tfrac29t^{-4/3}w$, and $d'''\sim\tfrac8{27}t^{-7/3}w$. Substituting into $s_0=(d'')^2/(d'''d')$, the factors $w^2$ and $t^{-8/3}$ cancel top and bottom, giving $s_0=4/81\div16/81=1/4$.
+\end{proof}
+
+\begin{corollary}[Correspondence between force laws and $s_0$]\label{cor:force-s0}
+The inverse-cube law ($\alpha=1/2$) gives $s_0=1/3$; the inverse-square law ($\alpha=2/3$) gives $s_0=1/4$; the inverse-fifth law ($\alpha=1/3$) gives $s_0=2/5$. In particular, inverse square $\iff\alpha=2/3\iff s_0=1/4$.
+\end{corollary}
+
+\begin{remark}[Positioning of the smooth case]\label{rem:rigid-position}
+In the smooth case $s_0=(\alpha-1)/(\alpha-2)$ is an invertible function of $\alpha$, and slow modulation cannot change it. Thus in the smooth case $s_0$ is the code of $\alpha$; independent information is supplied by the nonsmooth hypothesis—see Section~\ref{sec:nonsmooth}.
+\end{remark}
+
+\section{Nonsmooth Separation and Alignment}\label{sec:nonsmooth}
+
+\begin{theorem}[Difference-tower reading for nonsmooth separation]\label{thm:nonsmooth}
+Let $d(t)=|t-t^*|^\gamma$, $\gamma\in(0,1)$ (a cusp, non-differentiable at $t^*$). \textbf{When the cusp $t^*$ lies on a sampling node} ($t^*=t_0$),
+\[
+\boxed{s_0(0)=\frac{(2^\gamma-2)^2}{3^\gamma-3\cdot2^\gamma+3}.}
+\]
+In particular, for $\gamma=2/3$, $s_0\approx0.5355$.
+\end{theorem}
+\begin{proof}
+Sample $t_i=t^*+ih$, so $d_i=|i|^\gamma h^\gamma$. The successive differences are
+\[
+\Delta d_0=h^\gamma,\quad \Delta^2d_0=(2^\gamma-2)h^\gamma,\quad \Delta^3d_0=(3^\gamma-3\cdot2^\gamma+3)h^\gamma.
+\]
+Substitution into $s_0(0)$ cancels $h^\gamma$ completely and yields the formula.
+\end{proof}
+
+\begin{remark}[Alignment has two parameters: cusp offset $\theta$ and window start $i_0$]\label{rem:alignment}
+The closed form of Theorem~\ref{thm:nonsmooth} corresponds to a single configuration. Split alignment into two parameters: $\theta$ is the offset of the cusp from the nearest node (in cells), and $i_0$ is the index of the first node of the difference window. With $d_j=|i_0+j-\theta|^{\gamma}h^{\gamma}$,
+\[
+s_0(\theta,i_0;\gamma)=\frac{(d_2-2d_1+d_0)^2}{(d_3-3d_2+3d_1-d_0)\,(d_1-d_0)},
+\]
+where $h^\gamma$ appears twice in numerator and denominator and cancels overall, so $s_0$ is independent of $h$ and depends only on $(\gamma,\theta,i_0)$. Values for $\gamma=2/3$ are in Table~\ref{tab:alignment}. Three conclusions:
+\begin{enumerate}
+\item A cusp on a node with the window starting at that node—$(0,0)$—gives $0.5355$, the configuration of Theorem~\ref{thm:nonsmooth};
+\item Shifting the whole window one cell right—$(0,1)$—gives $0.3654$. The cusp remains on a node in this configuration, so “a $1.0$-cell shift differs from the aligned value” reads as a displacement of the \textbf{window}, while the cusp stays at the original node;
+\item At a half-cell offset with a symmetric window—$(0.5,0)$—one has $d_1=d_0$ and $\Delta d=0$, so $s_0$ is \textbf{undefined}: the reading diverges in this configuration and no finite value exists.
+\end{enumerate}
+Thus in the nonsmooth case $s_0=F(\alpha,\text{smoothness},\text{alignment})$, and alignment must specify both $\theta$ and $i_0$; reporting only one does not determine the value. The $(0.3,0)$ cell even changes sign ($-0.6163$), showing that alignment changes not only magnitude but also sign. In the smooth case there is no cusp and no alignment issue, and $s_0=1/4$ holds for every configuration.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+Configuration & $\theta$ & $i_0$ & $s_0(\gamma=2/3)$ \\
+\midrule
+Cusp on node, window starts at cusp & $0$ & $0$ & $0.5355$ \\
+Cusp on node, window shifted one cell right & $0$ & $1$ & $0.3654$ \\
+$0.3$-cell offset, window starts at cusp & $0.3$ & $0$ & $-0.6163$ \\
+$0.3$-cell offset, window shifted right & $0.3$ & $1$ & $0.3859$ \\
+Half cell, window shifted right & $0.5$ & $1$ & $0.4049$ \\
+Half cell, symmetric window & $0.5$ & $0$ & undefined ($\Delta d=0$) \\
+\bottomrule
+\end{tabular}
+\caption{$s_0$ for nonsmooth separation $d=|t-t^*|^{2/3}$ as a function of the two alignment parameters $(\theta,i_0)$}
+\label{tab:alignment}
+\end{table}
+
+\begin{corollary}[Joint dependence of $s_0$ on $\alpha$, smoothness, and alignment]\label{cor:independent}
+With $\alpha=2/3$ fixed, the smooth case gives $s_0=1/4$, the nonsmooth $(0,0)$ configuration gives $0.5355$, and the half-cell $(0.5,1)$ configuration gives $0.4049$; the three differ. Hence $s_0$ is jointly determined by $\alpha$, smoothness, and alignment. \textbf{In the nonsmooth case $s_0$ varies with alignment}; it is a quantitative reading once alignment is fixed. The value $s_0$ encodes the joint information of exponent, smoothness, and alignment.
+\end{corollary}
+
+\begin{remark}[Triple encoding of $s_0$]\label{rem:triple-encoding}
+The quantity $s_0$ encodes three pieces of information simultaneously:
+\begin{itemize}
+\item the exponent $\alpha$: in the smooth case $s_0=(\alpha-1)/(\alpha-2)$;
+\item smoothness: with $\alpha$ fixed, smooth and cusp cases give different values;
+\item alignment: in the nonsmooth case, the relative position of cusp and sampling nodes changes $s_0$.
+\end{itemize}
+\end{remark}
+\section{$s_0$ on the Imaginary Branch: Cross-Branch Invariance and Its Boundary}\label{sec:imaginary}
+
+\textbf{Side declaration (answer first, proof after)}. The $s_0$ computations in Sections~\ref{sec:separation} and \ref{sec:nonsmooth} were performed on the \textbf{real branch} for $\Xi>0$, and under Criterion~\ref{cri:internal} belong to the classical-side reading of external quantities. This section directly proves an extension theorem that carries the reading legitimately to the \textbf{imaginary branch} for $\Xi<0$. By convention (notation table), the imaginary branch keeps the same sequence notation $i\,d$, and $d$ and $i\,d$ are two sides of the same $\Delta_2 n$, corresponding to one quantity. Thus the “no-solution region” named in the title is not empty, and the status of the classical-side reading is preserved; the two are joined by Theorem~\ref{thm:imaginary} below and remain independent.
+
+Question: for $\Xi<0$, the root difference is $\Delta_2 n=i\sqrt{|\Xi|}$; is the difference-tower reading on the imaginary branch equal to that on the real branch?
+
+\begin{lemma}[Real linearity of the difference operator]\label{lem:real-linear}
+For any real sequence $u_i$ and nonzero constant $c$, $\Delta^k(c\,u_i)=c\,\Delta^k u_i$. In particular, with $c=i$, $\Delta^k(i\,u_i)=i\,\Delta^k u_i$.
+\end{lemma}
+\begin{proof}
+$\Delta$ acts on linear combinations of sequences, and $\Delta(cu)_i=c(u_{i+1}-u_i)=c\Delta u_i$; iteration gives the claim.
+\end{proof}
+
+\begin{lemma}[Homogeneity of $s_0$]\label{lem:homog}
+For any nonzero constant $c$ and any sequence $d_i$,
+\[
+s_0(c\,d)=s_0(d).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:real-linear}, $\Delta^k(c\,d)=c\,\Delta^k d$. Substitution gives
+\[
+s_0(c\,d)=\frac{c^2(\Delta^2d)^2}{c^2\,\Delta^3d\cdot\Delta d}=s_0(d).
+\]
+The numerator and denominator are both quadratic, and $c^2$ cancels top and bottom.
+\end{proof}
+
+\begin{theorem}[Strict equality of $s_0$ on the imaginary and real branches]\label{thm:imaginary}
+Let $d(t)$ lie on the real branch and $i\,d(t)$ on the imaginary branch ($\Xi$ changes sign). Then
+\[
+s_0(i\,d)=s_0(d)=\frac{\alpha-1}{\alpha-2}.
+\]
+Hence $s_0$ is a branch invariant and gives the same reading on the real and imaginary branches.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:homog}, taking $c=i$ gives $s_0(i\,d)=s_0(d)$. Proposition~\ref{prop:s0-alpha} then gives $s_0(d)=(\alpha-1)/(\alpha-2)$.
+\end{proof}
+
+\begin{remark}[Boundary of $s_0$ as a branch invariant]\label{rem:imaginary-limit}
+Theorem~\ref{thm:imaginary} shows that $s_0$ stays unchanged across branches. This is the intrinsic cost of a ratio: the numerator and denominator of $s_0$ each contain $i^2=-1$, which cancels. Branch information is carried by the phase of $\Delta_2 n$ itself (real vs.\ imaginary) or by the phase structure of $\Delta^j d$. Reading branch information requires a different quantity, such as the phase of $\Delta^3d$ itself.
+\end{remark}
+
+\begin{remark}[Continuous transition and finite-$h$ difference]\label{rem:discrete-diff}
+Near $t^*$, both $d=\sqrt{t^2-4}$ and $i\sqrt{4-t^2}$ tend to $0$ ($\alpha=1/2$, the inverse-cube case); what tends to $1/3$ is their corresponding $s_0$. At finite $h$, the two branches' $s_0$ differ by $O(h^2)$, a discretization error; the essential conclusion for power laws is strict equality. For power-law types (Theorems~\ref{thm:rigid} and \ref{thm:nonsmooth}), $s_0$ is strictly equal on the imaginary and real branches.
+\end{remark}
+
+\section{Framework Outlook: Extension Structure of the No-Solution Region}\label{sec:extension}
+
+This section is a \textbf{framework outlook}.
+
+\begin{remark}[Global identity]\label{rem:global}
+The identity $(\Delta_2 n)^2=\Xi(\alpha,\beta)$ holds on the entire parameter space, whether $\Xi>0$, $\Xi=0$, or $\Xi<0$. The value of $\Delta_2 n$ at any point satisfies the same global equation, and a single-point reading determines the global constraint on the discriminant.
+\end{remark}
+
+\begin{remark}[Positioning of the branch-point jet]\label{rem:jet}
+At $\Xi=0$ (the branch point), the expansion of $\Delta_2 n=\sqrt\Xi$ has \textbf{no universal half-integer series with fixed coefficients}; the coefficients are determined entirely by the local expansion of $\Xi$ along a parameter direction $u$ through the branch point. Let $\Xi=c\,u+O(u^2)$, where $u$ is a parameter direction through the branch point (e.g.\ $u=\beta-\beta^*(\alpha)$). Then
+\[
+\Delta_2 n=\sqrt{c}\,u^{1/2}\Bigl(1+\frac{d}{2c}u+O(u^2)\Bigr)
+=\sqrt{c}\,u^{1/2}+\frac{d}{2\sqrt{c}}\,u^{3/2}+\cdots,
+\]
+where $d$ is the second-order coefficient of $\Xi$ along $u$. The segment $u>0$ gives the real branch and $u<0$ the imaginary branch ($\sqrt{c}\,|u|^{1/2}i$), so this single half-integer series records that both branches carry the same coefficient: cross-branch connection is borne by the single coefficient of $u^{1/2}$.
+
+If $\Xi$ has a \textbf{double zero} at the branch point ($c=0$), the half-integer expansion degenerates: $\sqrt\Xi=\sqrt{d}\,|u|$, leaving integer powers only; the “jet” then has no half-integer layer, and cross-branch connection is borne by the kink of $|u|$. This is also why the nonsmooth reading $s_0(0)$ can leave $(\alpha-1)/(\alpha-2)$ (the case $\gamma=1/2$ corresponds to the $c=0$ degeneration).
+
+The coefficients are uniquely determined by the expansion of $\Xi$ along $u$ (Newton--Puiseux). The \textbf{branch-point jet acts only at the branch point} and records cross-region connection; its role is limited to the Puiseux expansion at that point, while complete path information is read from the winding number on a binary covering space, a prospective structure.
+\end{remark}
+
+\begin{principle}[Positioning of extension cohomology]\label{pri:cohomology}
+The counting object of the no-solution region $\Xi<0$ is the extension structure: as the zero difference extends along layers, whether layers can be spliced, whether the splicing obstruction vanishes, and the dimension and order of the obstruction. Cohomology groups are the register of these obstructions. $H^k\ne0$ is read as “$k$-dimensional extension blocked”; the decision of solvability or no-solution is given by the parameter and discriminant layers.
+\end{principle}
+
+\subsection{Virtual-Zero Solutions: Orders and Branches}\label{sec:vz}
+
+Following the extension positioning of Section~\ref{sec:extension}, this section gives a set of \textbf{definitional} entries with no new theorems; their role is to register solution-type objects at no-solution points, listed alongside the readings of Sections~\ref{sec:tower}--\ref{sec:imaginary}.
+
+\begin{principle}[Criterion for parity: involution steps and extension steps]\label{pri:parity}
+The zero difference sets two coordinates at the zero point: the \textbf{real image axis} and the \textbf{imaginary image axis}. Whether the two are on equal footing is decided not by a claim of stance but by the algebraic type of the step:
+\begin{itemize}
+\item \textbf{Involution step}: $c\mapsto-c$. This is an involution on $\mathbb R$ (two steps return to the original), and the two halves are images of each other with \textbf{no primary/secondary distinction}; hence the real and imaginary image axes are on equal footing, and the mirror map is a \textbf{definitional} operation with the same status as the original coordinate.
+\item \textbf{Extension step}: $\mathbb R\hookrightarrow\mathbb C$. This is an injective embedding with no retraction, and $\mathbb R$ is a proper subset of $\mathbb C$; it is \textbf{one-directional}, and no parity claim applies here—it is called simply “extension.”
+\end{itemize}
+Thus parity is asserted only for involution steps, and extension only for embedding steps; the two kinds are never interchanged. Zero and nonzero are on equal footing: no solution means that the present coordinate has no landing point while another coordinate does.
+\end{principle}
+
+\begin{definition}[Virtual-zero solution]\label{def:vz}
+Let $F$ be defined on a field $\mathbb K$ with values in $\mathbb R$, let $\operatorname{im}F$ be its image, and let $c\in\mathbb R$ be a target. If $F(x)=c$ has no solution on $(\mathbb K,\operatorname{im}F)$, but a \textbf{single step} (an involution or extension step, see Principle~\ref{pri:parity}) yields an exact solution at the landing point, these solutions are called the \textbf{virtual-zero solutions} of $c$, denoted $\mathrm{VZ}(F,c)$.
+
+Subclasses are divided by step type: involution steps give the \textbf{image branch}, whose solutions lie on the imaginary image axis and are on equal footing with the real image axis; extension steps give the \textbf{axis branch}, whose solutions lie in the extension domain and have a proper-inclusion relation to the real axis, without parity. “Virtual” means one thing only: \textbf{no landing point on the original coordinate}.
+\end{definition}
+
+\begin{principle}[Operations on the target side]\label{pri:no-change-F}
+Operations at a no-solution point fall on the target side (the involution $c\mapsto-c$) and the domain side (extension), while $F$ stays unchanged. This is a decidable requirement of propositional identity: the proposition of an equation is determined jointly by $F$ and $c$, and changing $F$ replaces the asked equation by another one, so the resulting solutions correspond to a different equation's reading. Take $\lvert x\rvert=-1$: if $\lvert x\rvert$ is replaced by $\sqrt{x^2}$ with branch labels, or by the implicit $y^2=x^2$ with $y=\pm x$, then the value of the object at $\pm1$ is $1$ while the target is $-1$; those points satisfy the modified equation and are unrelated to the original one. By contrast, reversing only the target, $c=-1\mapsto1$, leaves the equation $\lvert x\rvert=1$ unchanged, with solutions $\pm1$, and what is missing is exactly a sign bit (Remark~\ref{rem:vz-image}); $\Xi=4$, $\Delta_2 n=2=2\lvert c\rvert$, and the double-root spacing $2$ align accordingly.
+
+Hence “modulo the target is allowed; modulo the function is not” is a direct consequence of propositional identity.
+\end{principle}
+
+\begin{remark}[Two illegal rewrites: changing the image and changing values]\label{rem:rewrite}
+Placing $F(x)=c$ into the linear parameter-layer form $a\,x+b=C$ requires both conditions; failure of either makes the rewrite illegal: (i) \textbf{image preservation}, $\operatorname{im}F$ unchanged; (ii) \textbf{value preservation}, the value at every point unchanged.
+
+Writing $\lvert x\rvert=-1$ as $0\cdot x=-1$ violates (i): $\operatorname{im}\lvert\cdot\rvert=[0,\infty)$ collapses to $\{0\}$, losing all image information. The parameter-layer reading then gives $n=-1\ne0$, hence $k(v)=0$ and a “value-layer solution” $-1$, in direct conflict with the true reading $\mathrm{VZ}=\{\pm1\}$, $k(v)=1$, $\Delta_2n=2$. Its nature is a \textbf{collapse of order}: an image branch solvable in one step is compressed into a zero-step parameter layer. Attaching leaf labels $y=\pm x$ violates (ii): the value at $x=-1$ changes from $1$ to $-1$. Both are changes of $F$ and fall under Principle~\ref{pri:no-change-F}; the difference lies in whether the image or the values are destroyed, which locates the violation on the spot.
+\end{remark}
+
+\begin{definition}[Order of a virtual-zero solution]\label{def:order}
+Let $F(x)=c$ have no solution. A one-step chain is a finite composition of the following operations: an \textbf{involution step} changes the target side to $c\mapsto-c$ (domain unchanged), and an \textbf{extension step} changes the domain to $\mathbb R\hookrightarrow\mathbb C$ (target unchanged). Along a $k$-step chain, let $\operatorname{im}_kF$ be the image after the $k$-th step and $c_k$ the image of $c$ along the same chain ($c_0=c$ and $\operatorname{im}_0F=\operatorname{im}F$ for $k=0$). Define
+\[
+k(v):=\min\{k\ge0:\ c_k\in\operatorname{im}_kF\}.
+\]
+\textbf{Convention (scope of order $0$)}: the intrinsic value $n:=C-b$ is defined only for the \textbf{linear parameter-layer} equation $a\,x+b=C$ with $a=0$, in which case $c=n$ and $k(v)=0$; for a \textbf{nonlinear} equation $F(x)=c$, $n$ does not participate, and $k(v)=0$ would require $c\in\operatorname{im}_0F$ (contradicting the no-solution hypothesis, so it does not occur); every nontrivial step—involution or extension—is counted as $k\ge1$.
+
+Order $0$ corresponds to the parameter layer, and order $\ge1$ to one or more steps; involution and extension steps are counted equally, and their difference lies only in parity (Principle~\ref{pri:parity}).
+\end{definition}
+
+\begin{criterion}[Image-chain criterion]\label{cri:image-chain}
+For $k(v)<\infty$, $\mathrm{VZ}(F,c)\ne\varnothing$ if and only if the landing point is unique, i.e.\ the intersection of $\{c,-c\}$ (or the target orbit over $\mathbb C$ under extension) with $\operatorname{im}F$ has at most one point. In that case $\mathrm{VZ}(F,c)=F^{-1}(c')$, where $c'$ is the unique landing point, and the number of steps between $c'$ and $c$ is exactly $k(v)$.
+\end{criterion}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{1.9cm}p{4.6cm}p{3.4cm}p{1.0cm}p{3.4cm}}
+\toprule
+Branch & Criterion & Virtual-zero solution & Order & Reading \\
+\midrule
+Parameter layer & $a=0,\ n=C-b\ne0$ & Value-layer solution $n$ & $0$ & $\Delta^1n=0$, tower stops exactly at $k=1$ \\
+Image branch & $c\notin\operatorname{im}F$ but $\lvert c\rvert\in\operatorname{im}F$ & $F^{-1}(\lvert c\rvert)$ & $1$ (involution) & $\Delta_2 n=\sqrt{\Xi}=2\lvert c\rvert$; obstruction is a sign bit (1 bit) \\
+Axis branch & $\lvert c\rvert$ exceeds range and complexification extends the image & Virtual shift $x_0+i\,t_{\min}$ & $1$ (extension) & $t_{\min}\sim(2\varepsilon)^{1/2}$, $s_0\to1/3$ \\
+Hole type & Image is non-interval, $\lvert c\rvert$ lies in a hole that extension fills & Lands at $-c$ after complexification & $2$ & Hole position and width; one involution and one extension together connect \\
+Image lock & $\{c,-c\}\cap\operatorname{im}_{\mathbb C}F=\varnothing$ & None & $\infty$ & Registered only, no solution \\
+\bottomrule
+\end{tabular}
+\caption{Four layers of virtual-zero solutions: order $0$ (parameter layer), image branch, axis branch, hole type}
+\label{tab:vz}
+\end{table}
+
+\begin{remark}[Standard order-$0$ sample: $0\cdot x=5$]\label{rem:order0}
+Take $b=0,\ C=5$ and the equation $0\cdot x=5$: the variable layer has no solution, and the value-layer solution is $n=C-b=5$. The tower has $\Delta^0n=5$, $\Delta^1n=0$, and is identically zero thereafter—\textbf{it stops exactly at $k=1$}, the cleanest instance of the $q=1$ absorbing type mentioned in Remark~\ref{rem:stop-open}. Its order is $k(v)=0$: no step is needed and the parameter layer already catches it. A discriminating check: under the reading “only steps count, the parameter layer is not recognized,” this example would be judged $k(v)=\infty$—$\operatorname{im}F=\{0\}$, and the target $5$ falls into neither an involution nor an extension step. Definition~\ref{def:order} must therefore list the linear parameter layer separately as the $k=0$ entry: the reachable set must contain the intrinsic value $n$, or this whole class is systematically misjudged as unconnectable.
+\end{remark}
+
+\begin{remark}[Standard image-branch sample: $\lvert x\rvert=-1$]\label{rem:vz-image}
+$\operatorname{im}\lvert\cdot\rvert=[0,\infty)$, $c=-1$, $\lvert c\rvert=1\in\operatorname{im}$, and the orbit $\{-1,1\}$ intersects the image at the single point $1$. Hence $\mathrm{VZ}=\{\pm1\}$, the solutions of the mirror equation $\lvert x\rvert=1$. Squaring the mirror equation gives $x^2-1=0$, with $\Xi=4$, so $\Delta_2 n=\sqrt{\Xi}=2=2\lvert c\rvert$, consistent with the double-root spacing $|1-(-1)|=2$. The obstruction is a one-dimensional sign bit: the modulus is complete and only the sign is missing. This also identifies it as the \textbf{image branch}: the extension step fails because $\operatorname{im}_{\mathbb C}\lvert\cdot\rvert=[0,\infty)$ does not expand, and $\lvert z\rvert=-1$ still has no solution over $\mathbb C$. The boundary between image and axis branches is decided by whether extension expands the image: an expanding image gives the axis branch, a non-expanding one gives the image branch, and this sample belongs to the latter.
+\end{remark}
+
+\begin{remark}[Standard axis-branch sample: $\sin x=1+\varepsilon$]\label{rem:vz-axis}
+$\operatorname{im}\sin=[-1,1]$, $\lvert c\rvert=1+\varepsilon>\sup\operatorname{im}$, the modulus is unreachable, and the image branch fails. After complexification,
+\[
+\sin\!\Bigl(\frac\pi2+it\Bigr)=\cosh t,\qquad t_{\min}=\operatorname{arcosh}(1+\varepsilon)=\sqrt{2\varepsilon}\Bigl(1-\tfrac{\varepsilon}{12}+\cdots\Bigr).
+\]
+Numerics: $t_{\min}/\sqrt{2\varepsilon}=0.999169,\,0.999992,\,1.000000,\,1.000000$ for $\varepsilon=10^{-2},10^{-4},10^{-6},10^{-8}$, a half-power law. Computing $s_0$ for the sequence $d(\varepsilon)=\operatorname{arcosh}(1+\varepsilon)$ with $h=10^{-3},10^{-4},10^{-5}$ gives $0.4829,\,0.3630,\,0.3368$, converging to $1/3$, the value of the $\alpha=1/2$ inverse-cube fold $A_1$ in Table~\ref{tab:force}.
+\end{remark}
+
+\begin{remark}[Another image-branch sample: $a^x=-1$]\label{rem:vz-exp}
+For $a>0$, $\operatorname{im}a^x=(0,\infty)$, $\lvert c\rvert=1\in\operatorname{im}$, and $\mathrm{VZ}=\{0\}$ since $a^0=1=\lvert-1\rvert$. The complexified $i\pi/\ln a$ is one path of the same virtual object via an extension step and is an axis-branch notation; the image-branch reading holds simultaneously.
+\end{remark}
+
+\begin{remark}[Standard hole-type sample: $1/(1+e^x)=1$]\label{rem:vz-hole}
+Take $F(x)=1/(1+e^x)$; its image is $\operatorname{im}F=(0,1)$, an open interval whose endpoint $1$ is unattained (it would require $e^x=0$), so $c=1$ falls into the hole. The three-step check:
+\begin{itemize}
+\item Parameter layer: $n=C-b$ does not apply (nonlinear), and $k=0$ fails;
+\item Image branch (involution): $c\mapsto-c=-1\notin(0,1)$, fails;
+\item Extension step: $1/(1+e^z)=w$ has a solution iff $w\ne0,1$, so $\operatorname{im}_{\mathbb C}F=\mathbb C\setminus\{0,1\}$, and $c=1$ is still absent; extension alone fails.
+\end{itemize}
+The two steps together connect: first involution (target $1\mapsto-1$), then extension ($-1\in\mathbb C\setminus\{0,1\}$), yielding
+\[
+1/(1+e^z)=-1\iff e^z=-2\iff z=\ln 2+i(\pi+2m\pi).
+\]
+Thus $k(v)=2$ and $\mathrm{VZ}(F,1)=\{\ln2+i(\pi+2m\pi)\}$: the solutions lie off the real axis at lattice points with real part $\ln2$ and imaginary part $\pi$. This is the typical hole in which the real axis approaches an endpoint asymptotically without attaining it, and complexification lands on the mirrored target.
+
+\textbf{Contrast}: if the hole remains unfilled after extension, the order is $\infty$ and only the no-solution registration is given. Example $F(x)=1/x$, with $\operatorname{im}F=\mathbb R\setminus\{0\}$ and $c=0$; $1/z=0$ has no solution for any finite $z$, so $k(v)=\infty$—this is an \textbf{image lock}. A hole type requires the image to remain fillable after extension; the two are distinguished by $k$.
+\end{remark}
+
+\begin{remark}[The order takes only four values: $0,1,2,\infty$]\label{rem:order-values}
+The involution and extension steps each saturate after one application: $c\mapsto-c$ returns to the original in two steps, and $\mathbb R\hookrightarrow\mathbb C$ leaves the image unchanged after two steps. A chain therefore reduces to at most a two-step combination of involution and extension, and $k(v)$ takes only $0,1,2,\infty$; here $\infty$ iff $\{c,-c\}\cap\operatorname{im}_{\mathbb C}F=\varnothing$. The three finite values correspond to the first three rows and the hole row of Table~\ref{tab:vz}, and the fourth row is image lock.
+\end{remark}
+
+\begin{principle}[Classify the whole domain; solve not the whole domain]\label{pri:class-total}
+Given $F$ and $c$, the obstruction type is uniquely determined by the relation between $\operatorname{im}F$ and $c$, so \textbf{every no-solution case can be registered in one cell of Table~\ref{tab:vz}}. Every cell gives a reading, but only the order-$\infty$ cell gives no solution—the image lock (for example $F\equiv0$ with $c=5$, or $1/x=0$: the target remains absent after extension), which is registered only. Thus the paper does not claim that every no-solution equation is solvable; it claims that every no-solution equation is classifiable, and that the four classes other than image lock ($k=0,1,2$) yield virtual-zero solutions. Under Principle~\ref{pri:parity}, parity holds only on the image branch; the axis-branch solutions have a proper-inclusion relation to the real axis and make no parity claim.
+\end{principle}
+
+\begin{remark}[Polynomials and the fundamental theorem of algebra]\label{rem:fta}
+For a nonconstant polynomial, one complexification gives $\operatorname{im}_1F=\mathbb C$, so every target $c\in\mathbb C$ connects at order $1$. The zero difference registers only “order $=1$” here.
+\end{remark}
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What this paper does}
+
+\begin{enumerate}
+\item It gives the two-layer definition of the zero difference (parameter layer $n=C-b$, discriminant layer $\Delta_2 n=\sqrt\Xi$) and proves one coincidental match $d=\sqrt\delta$ (Proposition~\ref{prop:unify}); no strong identification is claimed, and the open problem of the relation between the two difference towers remains open;
+\item It defines internal layering via the difference tower and gives four standard difference-calculus properties as framework carriers;
+\item It gives the internal/external criterion, distinguishing quantities defined at the zero point from those holding only on the external side; the internal entry is $n=C-b$ at $a=0$, and the branch-point reference is at $\Xi=0$;
+\item It gives a precise uniqueness criterion for layer number (Theorem~\ref{thm:unique}) based on the exact PZ iff;
+\item It proves the rigidity $s_0=(\alpha-1)/(\alpha-2)$ for smooth separation (Theorem~\ref{thm:rigid});
+\item It proves that $s_0$ depends on alignment for nonsmooth separation (Theorem~\ref{thm:nonsmooth} and Remark~\ref{rem:alignment}); with $\alpha=2/3$ fixed, smooth gives $1/4$, cusp alignment gives $0.5355$, and shift gives $0.4049$; the three differ (Corollary~\ref{cor:independent});
+\item It proves $s_0(i\,d)=s_0(d)$ on the imaginary branch (Theorem~\ref{thm:imaginary}); $s_0$ is a branch invariant, and branch information is carried by the phase structure.
+\end{enumerate}
+
+\subsection{Positioning}
+
+This paper is in \textbf{mutual comparison} with classical analysis and follows Principle~\ref{pri:extend}: all classical tools are available and are used by extension.
+
+\begin{itemize}
+\item \textbf{Internal side}: layering of the zero difference (Section~\ref{sec:tower}), the internal/external criterion (Section~\ref{sec:internal}), and the layer-uniqueness criterion (Section~\ref{sec:criterion});
+\item \textbf{External side (classical side)}: force-law exponents of separation dynamics (Table~\ref{tab:force}), smooth rigidity of $s_0$ (Theorem~\ref{thm:rigid}), nonsmooth alignment dependence of $s_0$ (Theorem~\ref{thm:nonsmooth} and Remark~\ref{rem:alignment}), and branch invariance of $s_0$ (Theorem~\ref{thm:imaginary}).
+\end{itemize}
+
+The two sides register their numerical match at $d=\sqrt\delta$ through Proposition~\ref{prop:unify}.
+
+\subsection{Open problems}
+
+\begin{enumerate}
+\item \textbf{Functorial relation between the two difference towers}: construct $F:\mathsf{parameter\ tower}\to\mathsf{discriminant\ tower}$ preserving layer structure and giving a translation theorem; this is a necessary condition for strong identification and is not done here.
+\item \textbf{Geometric realization of nonsmoothness}: what geometric family corresponds to $d=|t-t^*|^\gamma$? Can cusp separation arise naturally from intersections of curves and lines? The current construction relies on $|\log t|$, a non-algebraic family; an algebraic realization is the primary open problem.
+\item \textbf{Alignment-independent invariant}: $s_0$ depends on alignment; does an invariant exist that is alignment-independent and still distinguishes smoothness?
+\item \textbf{Higher-order generalization of $s_0$}: can $s_1,s_2,\dots$ provide more independent information at higher-order nonsmoothness?
+\item \textbf{Independent reading of branch information}: $s_0$ is a branch invariant; can branch information be read independently from the phase structure of $\Delta^jd$?
+\item \textbf{Concrete computation of extension cohomology}: compute $H^k$ of the no-solution region for specific curve--line families and verify the reading “obstruction = blocked extension.”
+\item \textbf{Stopping criterion}: $\Delta^k$ can be stripped indefinitely, and “where to stop” is undecided here. Local readings ($s_0$) carry their own stopping point; global readings (layer number, period, path) require a declared stopping layer first. Whether stopping depends on the reading and whether a consistent stopping layer exists is left for later work. This paper makes no claim of undecidability in the halting-problem sense.\label{item:stop}
+\item \textbf{Binary-covering structure of path information}: the branch-point jet records only local connection, not the complete path; placing $\Delta_2 n$ on a binary covering space and computing winding numbers to read global separation paths is a prospective structure.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Using the zero difference as a common coordinate, this paper builds a reading system in mutual comparison with classical analysis. The core verifiable results are six:
+
+\begin{enumerate}
+\item \textbf{Two-layer definitions and one coincidental match} (Definitions~\ref{def:param}, \ref{def:disc}, Proposition~\ref{prop:unify}): $d=\sqrt\delta$ gives a numerical match in one special case, and the functor needed for strong identification is not yet constructed;
+\item \textbf{Internal/external criterion and well-definedness of layer number} (Criterion~\ref{cri:internal}, Theorem~\ref{thm:unique}): $\Delta^k n_i$ is internal and $x=n/a$ is external; layer decomposition is unique iff the probe is not a geometric interleaving (the exact PZ iff);
+\item \textbf{Rigidity of $s_0$ under smooth separation} (Theorem~\ref{thm:rigid}): $s_0=(\alpha-1)/(\alpha-2)$, giving $1/4$ for $\alpha=2/3$, unchanged by slow modulation;
+\item \textbf{Alignment dependence of $s_0$ under nonsmooth separation} (Theorem~\ref{thm:nonsmooth}, Remark~\ref{rem:alignment}): $s_0=F(\alpha,\text{smoothness},\text{alignment})$, with $0.5355$ for alignment and $0.4049$ for shift, varying with configuration;
+\item \textbf{$s_0$ is a branch invariant on the imaginary branch} (Theorem~\ref{thm:imaginary}): $s_0(i\,d)=s_0(d)$, and branch information is carried by phase structure;
+\item \textbf{Framework outlook} (Section~\ref{sec:extension}): the global identity $(\Delta_2 n)^2=\Xi$, branch-point jets, and extension cohomology are prospective content and are not counted as results.
+\end{enumerate}
+
+The truth of these results is the truth of standard computation and construction; their novelty lies in the questions, viewpoint, and content. The zero difference is in mutual comparison with classical analysis: solvable-side information is retained at no-solution points, external break points are internal entries, and the difference tower gives readings on both internal and external sides. The paper follows Principle~\ref{pri:extend} throughout—classical tools used by extension. The standard for nontriviality lies in content.
+
+\appendix
+
+\section{Force-Law Exponent Table (Standard Content of Classical Singularity Theory)}\label{app:force}
+
+The force-law exponent $p=(\alpha-2)/\alpha$ in Table~\ref{tab:force} is standard singularity-theory content: for an $A_k$ singularity the critical exponent is $\alpha=1/(k+1)$ and $p=(\alpha-2)/\alpha=-(2k+1)$. $A_1$: $\alpha=1/2$, $p=-3$; linear $A_2$: $\alpha=1/3$, $p=-5$; non-transverse $A_2$ ($t^2$ parameter): $\alpha=2/3$, $p=-2$. The inverse-square law corresponds to non-transverse $A_2$. This table is standard classical-side content and serves as the source and comparison for force-law exponents.
+
+\section{Solvable-Side Comparison (Not the Main Focus)}\label{app:beyond}
+
+\begin{itemize}
+\item $\Xi>0$: two real intersections, $\Delta_2 n=\sqrt\Xi\in\mathbb R$; the spring-potential semantics reverses to “the two roots repel each other”; the Puiseux expansion degenerates to integer-power Taylor; the jet changes from a “cross-region extension tool” to a “neighborhood fitting tool”—the parts remain while the semantics change completely, and the material is covered by Arnold's catastrophe theory and classical root-separation theory.
+\item $\Xi=0$: tangency, one real solution of multiplicity two, belonging to the solvable side; this paper uses it only as a branch point and limiting reference.
+\item Lower bound on real root spacing (Mahler type):
+\[|z-w|>\sqrt3\,N^{-(N+2)/2}|\mathrm{disc}(P)|^{1/2}\mathrm{M}(P)^{-(N-1)};\]
+the statement “root spacing $\gtrsim|\Xi|^{1/2}$” is known and more general, and this paper does not claim $S\asymp\sqrt{|\Xi|}$ as a first discovery.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{PZ} Petkov\v{s}ek, M., Zakraj\v{s}ek, H. Solving Linear Recurrence Equations with Polynomial Coefficients. In: Schneider, C., Bl\"umlein, J., Paule, P. (eds.) \emph{Computer Algebra in Quantum Field Theory: Integration, Summation and Special Functions}, Texts and Monographs in Symbolic Computation, pp.~259--284. Springer, Wien (2013). DOI: 10.1007/978-3-7091-1616-6\_11. Zbl 1312.65212. Preprint: \texttt{users.fmf.uni-lj.si/petkovsek/PetZakPreprint.pdf}. The exact iff used here (“$a$ and $1/a$ are simultaneously C-recursive $\iff$ $a$ is an interleaving of one or more geometric sequences”) is Theorem~4 of Section~2 (C-recursive sequences) of that paper; the definition of C-recursive is Definition~1 of the same section. \emph{Verify theorem numbering and page numbers against the published version pp.~259--284 before finalization.}
+
+\bibitem{PZ2} Petkov\v{s}ek, M., Zakraj\v{s}ek, H. Work on minimal annihilators of C-recursive sequences and d'Alembertian/Liouvillian closure properties, see \emph{On d'Alembertian and Liouvillian Sequences} (report, Limoges, 2015), and the alternating characterization of Liouvillian = d'Alembertian interleavings in the same work (original source of the characterization: Reutenauer, C., Electron. J. Comb. 19(3), P36, 2012).
+
+\bibitem{LarsonTaft} Larson, R.G., Taft, E.J. The Hadamard inverse of a linearly recursive sequence. \emph{Aequationes Math.} (one-variable Hadamard invertibility characterization: nonzero terms eventually an interleaving of geometric sequences). \emph{Verify volume and page numbers before finalization.}
+
+\bibitem{HadamardMult} Hadamard invertibility of linearly recursive sequences in several variables. \emph{J. Algebra} (1995). Multivariable extension; the one-variable case cites Larson--Taft.
+\bibitem{Reutenauer} Reutenauer, C. \emph{Free Lie Algebras}. Oxford University Press, 1993.
+\bibitem{Arnold} Arnold, V.I., Gusein-Zade, S.M., Varchenko, A.N. \emph{Singularities of Differentiable Maps}, Vol.~I. Birkh\"auser, 1985.
+\bibitem{Thom} Thom, R. \emph{Structural Stability and Morphogenesis}. Benjamin, 1972.
+\bibitem{Graham} Graham, R.L., Knuth, D.E., Patashnik, O. \emph{Concrete Mathematics}. 2nd ed., Addison-Wesley, 1994.
+\bibitem{Mahler} The classical source of root-separation inequalities is Mahler, K.'s work on approximation to algebraic numbers and polynomial discriminants; an explicit bound of the form $|z-w|>\sqrt3\,N^{-(N+2)/2}|\mathrm{disc}(P)|^{1/2}\mathrm{M}(P)^{-(N-1)}$ is a corollary of that tradition (the appendix uses it only to note that “root spacing $\gtrsim|\Xi|^{1/2}$” is known and more general).
+
+\end{thebibliography}
+
+\end{document}

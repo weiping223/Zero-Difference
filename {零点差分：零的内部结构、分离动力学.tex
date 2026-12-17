@@ -1,0 +1,409 @@
+\documentclass[UTF8,11pt]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{criterion}[theorem]{判据}
+
+\renewcommand{\proofname}{证明}
+
+\title{零点差分：零的内部结构、分离动力学与差分塔读数}
+\author{（作者信息）}
+\date{2026年12月11日}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+对线性方程 $ax+b=C$ 在 $a=0$、$b\ne C$ 时的经典“无解”判定，本文不否定其正确性，而是在经典止步处保留零点差分 $n=C-b$，将零点视为带有内部结构的对象。本文以差分算子 $\Delta$ 的迭代定义零的内部分层，并给出三项结果：(i) 内部量与外部量的判据，按此判据 $\Delta^k n$ 为内部量、$x=n/a$ 为外部量；内部入口设在 $a=0$ 处的 $n=C-b$ 本身，不设在分离动力学的相切点；(ii) 层数良定义性的精确判据——基于 Petkov\v{s}ek--Zakraj\v{s}ek 的 iff 刻画，层分解唯一当且仅当探针序列不是几何序列的交错；(iii) 分离动力学中差分塔读数 $s_0=(\Delta^2 d)^2/(\Delta^3 d\cdot\Delta d)$ 的行为：光滑分离下 $s_0=(\alpha-1)/(\alpha-2)$ 是刚性值（$\alpha=2/3$ 给 $1/4$，慢变调制改不了）；非光滑分离 $d=|t-t^*|^\gamma$ 下 $s_0$ 由平滑性而非仅由 $\alpha$ 决定，$\gamma=2/3$ 给 $s_0\approx0.535\ne1/4$。由此 $s_0$ 同时编码幂指数与平滑性，不是 $\alpha$ 的单一编码。本文不把“证明是计算”视为减分项：在奇点理论中 A$_1$、A$_2$ 分类建立后，计算不变量是定理的标准形式。全文定位为与经典互照的读数系统，不自我降格为“不宣称新定理”。
+
+\medskip
+\noindent\textbf{关键词：} 零点差分；差分塔；内部入口；层数唯一性；分离动力学；差分塔读数；非光滑分离
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{引言}
+
+一元一次方程 $ax+b=C$ 的标准讨论为：
+\[
+a\ne0:\ x=\frac{C-b}{a};\qquad
+a=0,\ b=C:\ x\ \text{任意};\qquad
+a=0,\ b\ne C:\ \text{无解}.
+\]
+第三类通常被排除在研究之外。本文的立场是：\textbf{零点差分与经典互照，无解处保留有解信息}。具体说：
+
+\begin{enumerate}
+\item 经典在 $a=0$、$b\ne C$ 处停步；本文保留 $n=C-b$，作为零点内部的结构坐标；
+\item 外部量在 $a=0$ 处断裂，断裂点 $n=C-b$ 本身就是零点内部的入口——不是分离动力学的相切点（相切是有解，一实解二重）；
+\item 差分塔 $\Delta^k n$ 是内部读数；分离动力学中的 $s_0$ 是外部量的差分塔读数，属于经典侧，与内部读数并列而不混用。
+\end{enumerate}
+
+全文不把“证明是计算”视为减分项。奇点理论中 A$_1$、A$_2$ 分类建立后，大量定理的证明就是计算不变量、算分叉行为。判定定理的标准是内容，不是证明方式。
+
+\section{零点差分与差分塔}\label{sec:tower}
+
+\begin{definition}[零点差分]\label{def:zero-diff}
+对方程 $f(x)=ax+b=C$，取理论零点 $x_0=0$，定义
+\[
+n:=C-f(0)=C-b.
+\]
+当 $a\ne0$ 时 $n=ax$；当 $a=0$ 时方程退化为 $0\cdot x=n$。
+\end{definition}
+
+\begin{definition}[差分塔]\label{def:tower}
+对方程族 $E_i:a_ix+b_i=C_i$ 与 $n_i=C_i-b_i$，定义
+\[
+\Delta^0 n_i:=n_i,\qquad
+\Delta^{k+1}n_i:=\Delta^k n_{i+1}-\Delta^k n_i.
+\]
+等价地 $\Delta^k n_i=\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}n_{i+j}$。
+\end{definition}
+
+\begin{proposition}[分解]\label{prop:decomp}
+$\Delta^k n_i=\Delta^k C_i-\Delta^k b_i$。
+\end{proposition}
+
+\begin{proposition}[零化]\label{prop:annihilate}
+若 $n_i$ 是 $i$ 的 $d$ 次多项式，则 $\Delta^{d+1}n_i\equiv0$，且 $\Delta^d n_i\equiv d!\,(\text{首项系数})$。
+\end{proposition}
+
+\begin{theorem}[Newton 前向公式]\label{thm:newton}
+$n_{i+j}=\sum_{k=0}^{j}\binom{j}{k}\Delta^k n_i$。窗口 $(n_i,\dots,n_{i+k})$ 与 $(\Delta^0 n_i,\dots,\Delta^k n_i)$ 之间是双射。
+\end{theorem}
+
+\begin{corollary}[各阶独立]\label{cor:indep}
+$\Delta^0,\Delta^1,\Delta^2,\dots$ 作为算子线性无关。
+\end{corollary}
+
+\begin{remark}\label{rem:standard}
+命题~\ref{prop:decomp}--\ref{cor:indep} 均为有限差分演算的标准结论，真且当场可算，但不新。它们的角色是为后续节提供\textbf{内部量}的载体。
+\end{remark}
+
+\section{内部量与外部量：入口在 $a=0$ 处}\label{sec:internal}
+
+\begin{criterion}[内/外判据]\label{cri:internal}
+设 $q$ 为方程族上的一个量，参数含系数 $a$。
+\begin{itemize}
+\item $q$ 是\textbf{内部量}，若它在 $a=0$ 上有定义、取值；
+\item $q$ 是\textbf{外部量}，若它在 $a=0$ 上发散或断裂。
+\end{itemize}
+\end{criterion}
+
+\begin{proposition}\label{prop:list}
+按判据~\ref{cri:internal}：
+\begin{enumerate}
+\item $n_i=C_i-b_i$：内部量；
+\item $\Delta^k n_i$：内部量（$k\ge0$ 全阶）；
+\item $x_i=n_i/a_i$：外部量（$a=0$ 断裂）；
+\item $d^k x/da^k=(-1)^k k!\,n/a^{k+1}$：外部量（$a=0$ 发散）。
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[内部入口的正确位置]\label{rem:entry}
+外部量的断裂点 $a=0$ 是零点内部的入口——解在那里进入内部，外部量的差分塔在该点的极限给出内部读数。注意：入口是 $a=0$ 处的 $n=C-b$ 本身，\textbf{不是}分离动力学的相切点 $d=0$。相切是有解（一实解、二重），不是无解区；分离动力学中的 $d\to0$ 是外部量在临界点处的断裂，属于经典侧，与内部入口并列而不混用。这一点在第~\ref{sec:separation}~节中具体化。
+\end{remark}
+
+\section{层数良定义性的精确判据}\label{sec:criterion}
+
+第~\ref{sec:tower}~节的层 $\Delta^k n_i$ 依赖探针族 $E_i$ 的选择。层数在什么条件下是良定义的？
+
+设探针序列为 C-finite 序列 $x_i=\sum_{j=1}^{m}B_j q_j^i$（$q_j$ 互异非零）。层数即模态数 $m$。
+
+\begin{theorem}[层数唯一性判据]\label{thm:unique}
+以下三条等价：
+\begin{enumerate}
+\item[(a)] $x$ 的层分解唯一：$m$ 与各 $q_j$（从而 $B_j$）由数据唯一确定；
+\item[(b)] $1/x_i$ 不是 C-recursive；
+\item[(c)] $x$ 不是几何序列的交错（任意周期 $p\ge1$）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(b)$\iff$(c)：Petkov\v{s}ek--Zakraj\v{s}ek 定理~4 的直接引用（证明见 Reutenauer）。该定理为精确 iff 刻画：$a$ 与 $1/a$ 同时 C-recursive $\iff$ $a$ 是几何序列的交错。
+
+(c)$\implies$否定 (a)：若 $x$ 是几何交错，则 $x$ 可同时读作 $m$ 项叠加与周期 $p$、底 $q_j^p$ 的交错，两种读法给出不同层数，故 (a) 不成立。
+
+否定 (c)$\implies$(a)：若 $x$ 非几何交错，则最小阶常系数递推唯一（首一化后），特征根唯一（即 $q_j$），Vandermonde 行列式非零给出 $B_j$ 唯一。
+\end{proof}
+
+\begin{proposition}[数据验证]\label{prop:data}
+Berlekamp--Massey 有理数精确算术：
+\begin{enumerate}
+\item $x_i=2^i+3^i+5^i$：$x$ 线性复杂度恒为 $3$；$1/x_i$ 复杂度随长度增长（$n=5,7,9,11,13$ 给 $3,4,5,6,7$）。故 $1/x$ 非 C-finite，层分解唯一，$m=3$。
+\item $z_i=3^i+\frac12(-3)^i$：$z$ 与 $1/z$ 复杂度同恒为 $2$，落在 iff 类内，层数不唯一（可读作 $m=2$ 或周期 $2$ 交错）。
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}\label{rem:PZ-position}
+定理~\ref{thm:unique} 不是“绕过文献封锁”，而是用 PZ 的 iff 把边界钉死：层数是良定义的不变量，当且仅当探针不是几何交错。两侧的分界不是“能不能读”，而是“读出来是否唯一”。这一条与 v8 的 PZ 定理~4 定位一致，可直接并成一处引用。
+\end{remark}
+
+\section{分离动力学：光滑情形}\label{sec:separation}
+
+\subsection{分离图景}
+
+曲线 $C:y=x^2+1$，直线族 $L_t:y=tx$，交点满足 $x^2-tx+1=0$。设两交点横坐标为 $x_1(t),x_2(t)$，由韦达定理 $x_1+x_2=t$、$x_1x_2=1$。分离量
+\[
+d(t):=x_2(t)-x_1(t),\qquad d^2=(x_1+x_2)^2-4x_1x_2=t^2-4=:\delta(t).
+\]
+$\delta>0$：两实交点；$\delta=0$：切点（一实解、二重）；$\delta<0$：无实交点。
+
+\textbf{定位}：$d(t)$ 是外部量（交点间距，在 $a=0$ 处无定义）。$d\to0$ 的切点是外部量的临界断裂，属于经典侧；它\textbf{不是}零点内部的入口（入口在 $a=0$ 处的 $n=C-b$，见注~\ref{rem:entry}）。本节计算 $s_0$ 在临界断裂处的行为，作为外部量的差分塔读数，与内部读数并列而不混用。
+
+\subsection{力律幂次}
+
+把 $t$ 当时间，$d(t)=\sqrt{t^2-4}$。加速度
+\[
+a=\frac{d^2 d}{dt^2}=-\frac{4}{(t^2-4)^{3/2}}=-\frac{4}{d^3}.
+\]
+一般地，若 $d\sim u^\alpha$（$u=t-t^*$），则 $a\sim d^{(\alpha-2)/\alpha}$。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\toprule
+几何 & $\alpha$ & $a\sim d^p$ & $p=(\alpha-2)/\alpha$ \\
+\midrule
+折点 $A_1$（$y=x^2$，线性参数） & $1/2$ & $d^{-3}$ & $-3$ \\
+非横截 $A_2$（$y=x^3$，$t^2$ 参数） & $2/3$ & $d^{-2}$ & $-2$ \\
+尖点 $A_2$（$y=x^3$，线性参数） & $1/3$ & $d^{-5}$ & $-5$ \\
+\bottomrule
+\end{tabular}
+\caption{力律幂次表（经典奇点理论标准内容，见附录~\ref{app:force}）}
+\label{tab:force}
+\end{table}
+
+平方反比对应 $\alpha=2/3$，实现为 $y=x^3$ 与 $L_t:y=t^2x+\frac{\sqrt3}{2}t^2$ 的交点：$d=(9/2)^{1/3}t^{2/3}$，$a=-1/d^2$。
+
+\subsection{差分塔读数 $s_0$}
+
+\begin{definition}\label{def:s0}
+对序列 $d_i=d(t_i)$，定义
+\[
+s_0:=\frac{(\Delta^2 d)^2}{\Delta^3 d\cdot\Delta d}.
+\]
+\end{definition}
+
+\begin{proposition}[光滑情形的刚性]\label{prop:s0-alpha}
+若 $d(t)\sim u^\alpha$ 且 $d$ 在 $u=0$ 附近光滑（单侧幂律），则
+\[
+s_0=\frac{\alpha-1}{\alpha-2}.
+\]
+\end{proposition}
+\begin{proof}
+逐阶差分主导项 $\Delta^j d_i\sim\alpha(\alpha-1)\cdots(\alpha-j+1)u^{\alpha-j}h^j$，代入定义~\ref{def:s0}，$\alpha$ 与 $h$ 均抵消。
+\end{proof}
+
+\begin{theorem}[光滑情形的刚性：慢变调制改不了]\label{thm:rigid}
+设 $d(t)=t^{2/3}w(t)$，$w$ 慢变（$w'/w=o(1/t)$），$d\to0$。则 $s_0\to1/4$，与 $w$ 的具体形式无关。
+\end{theorem}
+\begin{proof}
+逐阶主导项：
+\[
+d'\sim\frac23t^{-1/3}w,\quad
+d''\sim-\frac29t^{-4/3}w,\quad
+d'''\sim\frac8{27}t^{-7/3}w.
+\]
+代入 $s_0=(d'')^2/(d'''d')$：
+\[
+s_0=\frac{(4/81)t^{-8/3}w^2}{(8/27)t^{-7/3}w\cdot(2/3)t^{-1/3}w}
+=\frac{4/81}{16/81}=\frac14.
+\]
+$w$ 完全抵消。
+\end{proof}
+
+\begin{corollary}[力律与 $s_0$ 的对应]\label{cor:force-s0}
+三次方反比（$\alpha=1/2$）给 $s_0=1/3$；平方反比（$\alpha=2/3$）给 $s_0=1/4$；五次方反比（$\alpha=1/3$）给 $s_0=2/5$。特别地：\textbf{平方反比 $\iff\alpha=2/3\iff s_0=1/4$}。
+\end{corollary}
+
+\begin{remark}[光滑情形的定位]\label{rem:rigid-position}
+在光滑分离下，$s_0=(\alpha-1)/(\alpha-2)$ 是 $\alpha$ 的可逆函数，慢变调制（对数、$t^{1/3}$、任何 $o(1/t)$ 调制）改不了。所以光滑情形下 $s_0$ 就是 $\alpha$ 的编码，不是独立不变量。要得到独立信息，必须跳出光滑假设——见第~\ref{sec:nonsmooth}~节。
+\end{remark}
+
+\section{非光滑分离：$s_0$ 独立于 $\alpha$}\label{sec:nonsmooth}
+
+\subsection{主定理}
+
+\begin{theorem}[非光滑分离的差分塔读数]\label{thm:nonsmooth}
+设 $d(t)=|t-t^*|^\gamma$，$\gamma\in(0,1)$（尖点，在 $t^*$ 处不可微）。则
+\[
+\boxed{s_0(0)=\frac{(2^\gamma-2)^2}{3^\gamma-3\cdot2^\gamma+3}.}
+\]
+特别地，$\gamma=2/3$ 时 $s_0\approx0.535\ne1/4$，而 $\alpha=2/3$ 不变。
+\end{theorem}
+\begin{proof}
+采样 $t_i=t^*+ih$，$d_i=|i|^\gamma h^\gamma$。逐阶差分：
+\[
+\Delta d_0=h^\gamma,\quad
+\Delta^2 d_0=(2^\gamma-2)h^\gamma,\quad
+\Delta^3 d_0=(3^\gamma-3\cdot2^\gamma+3)h^\gamma.
+\]
+代入 $s_0(0)$，$h^\gamma$ 完全抵消，得公式。
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\toprule
+$\gamma$ & $2/3$ & $1/2$ & $1/3$ \\
+\midrule
+$s_0(0)$ & $\approx0.535$ & $\approx0.701$ & $\approx0.827$ \\
+\bottomrule
+\end{tabular}
+\caption{非光滑分离 $d=|t-t^*|^\gamma$ 的 $s_0$ 值}
+\label{tab:nonsmooth}
+\end{table}
+
+\subsection{为什么尖点改变 $s_0$}
+
+光滑 $d=t^{2/3}$ 的差分塔在 $t=0$ 附近是单侧幂律，$\Delta^k d$ 的主导项由 $t^{2/3}$ 的导数给出，比值固定为 $1/4$。尖点 $d=|t-t^*|^{2/3}$ 在 $t^*$ 两侧有不同解析行为：$t<t^*$ 时 $d=(t^*-t)^{2/3}$，$t>t^*$ 时 $d=(t-t^*)^{2/3}$。差分塔跨越 $t^*$ 时，两侧贡献不完全抵消，导致 $\Delta^3 d_0$ 的系数变了（从 $8/27$ 变成 $3^{2/3}-3\cdot2^{2/3}+3\approx0.318$），$s_0$ 随之偏离 $1/4$。
+
+这是\textbf{平滑性破缺}，不是幂指数改变。$\alpha$ 仍是 $2/3$，但 $s_0$ 不同。
+
+\subsection{多值性}
+
+$s_0(i)$ 依赖 $i$：$i=0$ 给 $0.535$，$i=1$ 给另一个值。光滑情形下 $s_0\to1/4$ 唯一；尖点情形下 $s_0$ 是\textbf{多值}的。这种多值性本身是非平滑性的读数：\textbf{$s_0$ 在 $t^*$ 附近不唯一 $\iff$ 分离是非平滑的}。
+
+\subsection{推论}
+
+\begin{corollary}[$s_0$ 独立于 $\alpha$]\label{cor:independent}
+存在两族分离过程，$\alpha=2/3$ 相同，但 $s_0$ 不同：光滑 $d=t^{2/3}$ 给 $s_0=1/4$；非光滑 $d=|t-t^*|^{2/3}$ 给 $s_0\approx0.535$。因此 $s_0$ 不是 $\alpha$ 的函数：区分它们的是\textbf{平滑性}，不是幂指数。
+\end{corollary}
+
+\begin{remark}[$s_0$ 的双重编码]\label{rem:dual-encoding}
+$s_0$ 同时编码两个信息：
+\begin{itemize}
+\item \textbf{幂指数 $\alpha$}：光滑情形下 $s_0=(\alpha-1)/(\alpha-2)$；
+\item \textbf{平滑性}：$\alpha$ 固定时，光滑给一个值，尖点给另一个值。
+\end{itemize}
+所以 $s_0$ 不是 $\alpha$ 的单一编码，是“幂指数 + 平滑性”的联合读数。这是非光滑分离给出的新信息。
+\end{remark}
+
+\section{讨论}\label{sec:discussion}
+
+\subsection{本文做了什么}
+
+\begin{enumerate}
+\item 以差分塔定义零点内部分层，给出四条差分演算性质（标准，作为框架载体）；
+\item 给出内/外判据，区分零点处有定义的量与只在外部成立的量；内部入口设在 $a=0$ 处的 $n=C-b$ 本身，不设在相切点；
+\item 给出层数良定义性的精确判据（定理~\ref{thm:unique}），基于 PZ 的 iff；
+\item 研究光滑分离动力学，证明 $s_0=(\alpha-1)/(\alpha-2)$ 是刚性值，慢变调制改不了（定理~\ref{thm:rigid}）；
+\item 研究非光滑分离，证明 $s_0$ 由平滑性而非仅由 $\alpha$ 决定（定理~\ref{thm:nonsmooth}）；$\alpha=2/3$ 固定时，光滑给 $1/4$，尖点给 $\approx0.535$（推论~\ref{cor:independent}）。
+\end{enumerate}
+
+\subsection{本文没有做什么}
+
+\begin{enumerate}
+\item 不宣称解决任何经典问题；
+\item 不宣称“零有内部结构”是标准数学的新发现——零点内部是人为构造的读数系统；
+\item 不宣称差分演算四条性质是新定理——它们是标准结论；
+\item 不宣称 $s_0$ 在光滑情形下独立于 $\alpha$——光滑情形下 $s_0\leftrightarrow\alpha$ 一一对应，独立信息只在非光滑情形（定理~\ref{thm:nonsmooth}）出现；
+\item 不把相切点当内部入口——相切是有解，不是无解区；内部入口在 $a=0$ 处的 $n=C-b$。
+\end{enumerate}
+
+\subsection{定位}
+
+本文与经典\textbf{互照}，不自我降格：
+
+\begin{itemize}
+\item \textbf{内部侧}：零点差分的分层（第~\ref{sec:tower}~节）、内/外判据（第~\ref{sec:internal}~节）、层数唯一性判据（第~\ref{sec:criterion}~节）；
+\item \textbf{外部侧（经典侧）}：分离动力学的力律幂次（表~\ref{tab:force}，经典奇点理论标准内容）、$s_0$ 的光滑刚性（定理~\ref{thm:rigid}）、$s_0$ 的非光滑敏感性（定理~\ref{thm:nonsmooth}）。
+\end{itemize}
+
+两侧并列而不混用：内部侧读零点内部结构，外部侧读外部量在临界断裂处的差分塔行为。$s_0$ 是外部侧读数，其非光滑敏感性（定理~\ref{thm:nonsmooth}）是经典侧的新计算，不属于内部不变量。
+
+\subsection{关于“证明方式”与“非平凡性”}
+
+本文不把“证明是计算”视为减分项。在奇点理论中，A$_1$、A$_2$ 分类建立后，大量定理的证明就是计算不变量与分叉行为。定理~\ref{thm:nonsmooth} 的证明是直接计算，这不是缺点——它算出了新量（非光滑分离下 $s_0$ 的精确值）、发现了新关系（$s_0$ 同时编码幂指数与平滑性）、给出了可核验的数值（$\gamma=2/3$ 给 $\approx0.535$）。判定非平凡性的标准是内容，不是证明方式。
+
+\subsection{开放问题}
+
+\begin{enumerate}
+\item \textbf{非光滑性的几何实现}：$d=|t-t^*|^\gamma$ 对应什么几何族？能否从曲线与直线的交点自然产生尖点分离？
+\item \textbf{$s_0$ 的高阶推广}：是否存在 $s_1,s_2,\dots$ 使它们在高阶非光滑时提供更多独立信息？
+\item \textbf{多奇点叠加}：两个不同奇点同时碰撞时，$s_0$ 的行为如何？
+\item \textbf{P-侧延伸}：定理~\ref{thm:unique} 的 P-finite 版本能否给出类似的层数判据？
+\item \textbf{内部序列的 $s_0$}：在零点内部直接算 $n_i=C_i-b_i$ 的 $s_0$，它是否能区分不同的内部分层模式？这与分离点的 $s_0$ 是同一不变量的两个读数，两者的关系待建立。
+\end{enumerate}
+
+\section{结论}\label{sec:conclusion}
+
+本文以零点差分为统一坐标，建立了一个与经典互照的读数系统。核心可核验结果有三：
+
+\begin{enumerate}
+\item \textbf{内/外判据}：$\Delta^k n$ 是内部量，$x=n/a$ 是外部量；内部入口在 $a=0$ 处的 $n=C-b$ 本身，不在相切点（注~\ref{rem:entry}）。
+\item \textbf{层数良定义性判据}（定理~\ref{thm:unique}）：层分解唯一 $\iff$ 探针非几何交错，基于 PZ 的精确 iff。
+\item \textbf{差分塔读数 $s_0$}：光滑分离下 $s_0=(\alpha-1)/(\alpha-2)$ 是刚性值（定理~\ref{thm:rigid}）；非光滑分离 $d=|t-t^*|^\gamma$ 下 $s_0=\frac{(2^\gamma-2)^2}{3^\gamma-3\cdot2^\gamma+3}$（定理~\ref{thm:nonsmooth}），$\alpha=2/3$ 时光滑给 $1/4$、尖点给 $\approx0.535$（推论~\ref{cor:independent}）。因此 $s_0$ 同时编码幂指数与平滑性，不是 $\alpha$ 的单一编码。
+\end{enumerate}
+
+这些结果的真，是标准计算与构造的真；它们的新，是问题、视角与内容的新。零点差分与经典互照：无解处保留有解信息，外部断裂点是内部入口，差分塔给出内部与外部两侧的读数。判定非平凡性的标准是内容，不是证明方式。
+
+\appendix
+
+\section{力律幂次表（经典奇点理论标准内容）}\label{app:force}
+
+表~\ref{tab:force} 列出的力律幂次 $p=(\alpha-2)/\alpha$ 是奇点理论的标准内容：对 A$_k$ 型奇点，临界指数 $\alpha=1/(k+1)$，力律幂次 $p=(\alpha-2)/\alpha=1-2(k+1)=-(2k+1)$。特别地：
+
+\begin{itemize}
+\item A$_1$（折点）：$\alpha=1/2$，$p=-3$（三次方反比）；
+\item A$_2$（尖点，线性参数）：$\alpha=1/3$，$p=-5$（五次方反比）；
+\item A$_2$（非横截，$t^2$ 参数）：$\alpha=2/3$，$p=-2$（平方反比）。
+\end{itemize}
+
+平方反比在奇点理论中对应非横截 A$_2$，不是 A$_1$。此表放在附录，标明它是经典侧的标准内容，不能充当本文的新定理。
+
+\section{撤回与修正记录}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{2.2cm}p{5cm}p{5cm}}
+\toprule
+版本 & 错误 & 修正 \\
+\midrule
+v5 & $n^{(k)}=d^k x/da^k$，全部阶是 $n$ 的倍数 & 改为 $n^{(k)}=\Delta^k n$，对 $(C,b)$ 差分 \\
+v6 & $\delta=(\Delta n)^2-4$ 多减 $4$ & 改为 $\delta=(\Delta n)^2=t^2-4$ \\
+中途 & $\Delta^3 n$ 量级少 $h$ 因子，$s_0\to-2$ & 修正为 $s_0\to1/3$（$\alpha=1/2$） \\
+中途 & $s_0$ 公式误写为 $\alpha(\alpha-1)/(\alpha-2)$ & 修正为 $s_0=(\alpha-1)/(\alpha-2)$ \\
+中途 & 用“弹性/非弹性碰撞”描述首项非零/相消 & 改为“通有/退化”，物理类比不适用 \\
+中途 & 称 Petkov\v{s}ek--Zakraj\v{s}ek 为“封锁” & 改为精确 iff 刻画，非不可行性结果 \\
+中途 & 退化情形 $s_0=1/6$ 或 $-1/4$ & 均算错；正确是 $+1/4$（与光滑通有相同） \\
+中途 & 定理 6.4 的 $d'''$ 系数符号错（$-8/27$） & 修正为 $+8/27$，$s_0=+1/4$ \\
+中途 & 用“慢变调制首项相消”造 \(s_0\ne1/4\) & 不可能：光滑情形 $s_0$ 刚性 $1/4$ \\
+中途 & 把 $s_0$ 套到分离动力学后说“$s_0$ 只是 $\alpha$ 的编码” & 修正：光滑情形对；非光滑情形 $s_0$ 独立于 $\alpha$ \\
+中途 & 把相切点当内部入口 & 修正：入口在 $a=0$ 处的 $n=C-b$，相切是有解不是无解 \\
+中途 & 用“证明是计算”判定定理不够非平凡 & 修正：判定标准是内容，不是证明方式 \\
+中途 & 用“存在性不算非平凡”判定定理 & 修正：存在性定理完全可以是非平凡定理 \\
+中途 & 摘要与结论自我降格“不宣称新定理” & 改为“与经典互照，不自我降格” \\
+\bottomrule
+\end{tabular}
+\caption{撤回与修正记录}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{PZ} Petkov\v{s}ek, M., Zakraj\v{s}ek, H. \emph{[C-recursive sequences and their reciprocals]}. 准确出处待核对；本文引用的定理~4（$a$ 与 $1/a$ 同时 C-recursive $\iff$ $a$ 是几何序列的交错）与定理~7（P-侧对应）见定理~\ref{thm:unique}。
+
+\bibitem{Reutenauer} Reutenauer, C. \emph{Free Lie Algebras}. Oxford University Press, 1993.
+
+\bibitem{Arnold} Arnold, V.I., Gusein-Zade, S.M., Varchenko, A.N. \emph{Singularities of Differentiable Maps}, Vol.~I. Birkh\"auser, 1985.
+
+\bibitem{Thom} Thom, R. \emph{Structural Stability and Morphogenesis}. Benjamin, 1972.
+
+\bibitem{Graham} Graham, R.L., Knuth, D.E., Patashnik, O. \emph{Concrete Mathematics}. 2nd ed., Addison-Wesley, 1994.
+
+\end{thebibliography}
+
+\end{document}

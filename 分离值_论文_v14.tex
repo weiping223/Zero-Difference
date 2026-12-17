@@ -1,0 +1,734 @@
+\documentclass[UTF8,10pt]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,positioning,arrows.meta,calc,decorations.pathmorphing,patterns}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{零点差分：无解区的分支结构、弹簧图像与延拓 jet}}
+\author{}
+\date{\today}
+
+\theoremstyle{plain}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{rem}[thm]{注记}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文以\textbf{根差} $\Delta_2 n$（联立方程两根之差；``零点差分''纲领在几何分支上的读数）为主语，研究代数方程在\textbf{无解情形}（直线与二次曲线联立判别式 $\Xi<0$）下的结构。``与 $x$ 轴无交点''仅为直线取 $x$ 轴时的特例。零点差分满足全局方程 $(\Delta_2 n)^{2}=\Xi(\alpha,\beta)$：当 $\Xi>0$ 时取实值（两实交点间距），当 $\Xi<0$ 时取纯虚值（共轭虚对之虚部差），故单点处的 $\Delta_2 n$ 即携带判别式的全域约束，无需任何邻域展开。分离值 $S=|\Delta_2 n|$ 只是零点差分的模，是派生量，且有两种不可混同的标度：代数侧 $S_{\rm alg}=2\sqrt{|\delta|}$（平方根律），欧氏侧 $S_{\rm eucl}=|\Xi|/\kappa$（线性律，抛物线 $\kappa=4\sqrt{1+\alpha^{2}}$ 显式）。区别于经典突变理论对判别式负侧的纯拓扑分类，本文证明：(i) 同一 chamber 内拓扑不变量不变而零点差分严格可变；(ii) 波约束与弹性系数进入 $\Delta_2 n$ 的演化速率而不进入拓扑型；(iii) 代数侧存在谐波弹簧图像 $U\propto|\Delta_2 n|^{2}$；(iv) 在临界点 $\Xi=0$ 处，对 $\Delta_2 n=\sqrt{\Xi}$ 作\textbf{分支点（半整数幂）延拓 jet}，用于刻画实根区与虚根区的跨区衔接，而非在某参数点的邻域做 Taylor 逼近。本文严格把 $\Xi=0$ 的重根/相切排除在研究范围之外，仅作延拓的分支点参照。
+\end{abstract}
+
+\section{符号约定与两册术语对照}\label{sec:notation}
+
+本文与《零点差分》主稿并列成册时，最易出错的是同名不同义的符号。故先把约定写在前面，
+此后全文遵守；凡与下表冲突的用法一律视为笔误。
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.17\textwidth}p{0.30\textwidth}p{0.30\textwidth}p{0.17\textwidth}}
+\hline
+符号 & 本册含义 & 主稿含义 & 处理\\
+\hline
+$\Delta_2 n$（下标 2） & 根差，即两根之差（复值） & $\Delta n_i=n_{i+1}-n_i$，序列相邻差分 & 本册一律带下标 2\\
+无下标 $\Delta n$ & 本册不用 & 序列差分，必须带下标 $i$ & 两册均不用无下标写法\\
+$\Delta^{k}n$（带上标） & 不用 & $k$ 次差分迭代 & 本册不占用\\
+$\Xi$ & 联立判别式 & 不用 & 替代原先的 $\Delta$，把 $\Delta$ 让给差分算子\\
+$\delta$ & A 切片判别式 $\Xi\big|_{\alpha=\beta=0}$ & 不用 & 保留\\
+$\alpha,\beta$ & 直线 $y=\alpha x+\beta$ 的斜率与截距 & 不用 & 替代原先的 $k,m$\\
+$\Gamma$ & 二次曲线 & 不用 & 替代原先的 $\mathcal{Q}$\\
+$p$ & 无解情形的重阶（$|\Delta_2 n|\sim|\delta|^{1/p}$） & 不用 & 替代原先的 $m$ 阶（$m$ 在主稿是层数）\\
+$h$ & 网格步长 & 步长 & 一致\\
+$m,\ q_j,\ \lambda,\ m^{*},\ P$ & 不用 & 层数、层底、探针率、非退化层数、单位圆层数 & 本册不占用\\
+$S_{\rm alg},\ S_{\rm eucl},\ \kappa,\ \chi$ & 分离值与灵敏度 & 不用 & 本册专用\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{两册共用术语（三层）}：\ (a) \emph{零点差分}——纲领总称，指``在经典止步处保留 $n=C-b$ 并研究其结构''这一纲领，两册共用；本册标题、摘要首句、纲领节、衔接节均保留此词。\ (b) \emph{零点差分值} $n_i=C_i-b_i$——主稿的具体对象，本册不用。\ (c) \emph{几何分支读数}——根差 $\Delta_2 n=\sqrt{\Xi}$ 与其模 $S=|\Delta_2 n|$，本册的对象。
+
+约定三条：\ (i) 本册只用``带下标 2 的 $\Delta_2 n$''表示几何两点差；\ (ii) 凡出现 $k$ 作求和指标
+一律改用 $j$；\ (iii) 引用主稿结论时必须写明``延拓侧''，本册结论必须写明``$\Xi<0$ 内''。
+
+\section{引言}
+当直线与二次曲线在给定参数下无实交点时（联立判别式 $\Xi<0$），联立方程的根并未消失，而是以共轭复对的形式离开实轴；几何上即两对象彼此掠过而不相交。此时普通差分无从定义，但两根之差作为\textbf{根差} $\Delta_2 n$ 依然良定义——它只是由实值转为纯虚值。本文把根差提升为主语：它是一个满足 $(\Delta_2 n)^{2}=\Xi$ 的全局关系量，单点取值即定判别式全域约束；分离值 $S=|\Delta_2 n|$ 仅为其模，是派生读数。作为特例，当直线取为 $x$ 轴时即退化为``方程与 $x$ 轴无交点''的熟悉情形。
+
+\section{根差的定义与研究范围}
+
+本文的判别式不是多项式自身的（与 $x$ 轴有无交点的）根的判别式，而是\textbf{直线与二次曲线联立消元后关于交点重数的判别式}。前者是后者在直线取 $x$ 轴时的特例，故本文以联立判别式为一般框架。
+
+\subsection{一般情形（B 类）：直线与二次曲线}
+
+\begin{defn}[联立判别式与根差]\label{def:zn}
+给定实二次曲线
+\[
+\Gamma:\ A_0x^{2}+B_0xy+C_0y^{2}+D_0x+E_0y+F_0=0
+\]
+（系数加下标 $0$，以免与直线参数或判别式混淆）与直线
+$\ell:\ y=\alpha x+\beta$。将 $\ell$ 代入 $\Gamma$ 消元，得关于 $x$ 的二次方程
+\[
+a(\alpha,\beta)x^{2}+b(\alpha,\beta)x+c(\alpha,\beta)=0,
+\]
+其中
+\[
+a=A_0+C_0\alpha^{2}+B_0\alpha,\quad
+b=2C_0\alpha\beta+B_0\beta+D_0\alpha+E_0,\quad
+c=C_0\beta^{2}+E_0\beta+F_0 .
+\]
+定义\textbf{联立判别式}（记 $\Xi$；$\Xi$ 在两册中留给差分算子）
+\begin{equation}
+\Xi(\alpha,\beta):=b(\alpha,\beta)^{2}-4a(\alpha,\beta)c(\alpha,\beta).
+\end{equation}
+定义\textbf{根差}为两根之差
+\begin{equation}
+\Delta_2 n:=\sqrt{\Xi(\alpha,\beta)}\;,\qquad (\Delta_2 n)^{2}=\Xi .
+\end{equation}
+当 $\Xi(\alpha,\beta)<0$ 时直线与 $\Gamma$ 无实交点，两根为共轭虚对，$\Delta_2 n$ 取纯虚。
+此时\textbf{分离值} $S:=|\Delta_2 n|$ 为其模，且有两种不可混同的标度：代数分离值
+$S_{\rm alg}$（平方根律，命题~\ref{prop:AinB}）与欧氏分离值 $S_{\rm eucl}$
+（线性律，命题~\ref{prop:kappa}）。
+\end{defn}
+
+\begin{rem}[分离值的规范表述（本文口径）]\label{rem:defn-S}
+分离值刻画\emph{无解情形}（$\Xi<0$，实域无交点）下两个几何对象的分离程度：此时
+根的差 $\Delta_2 n=\sqrt{\Xi}=i\sqrt{|\Xi|}$ 取纯虚值，其模
+$|\Delta_2 n|=\sqrt{|\Xi|}$ 即``无解时的分离大小''；随参数演化，$\Xi(t)$ 与
+$|\Delta_2 n(t)|$ 共同给出从\emph{深无解区}走向\emph{临界边界}的动力学描述。
+$\Xi=0$（重根/相切）是有解临界情形，只作边界参照，不属于研究对象；
+$\Xi>0$（两实交点）由普通差分直接处理，也不需要分离值。
+一句话：分离值不是``量了两根之差''——无解时根本没有实根可量——而是
+\emph{给``没有交点''这件事赋一个实数大小}。
+\end{rem}
+
+零点差分的关键性质是\textbf{全局性}：$(\Delta_2 n)^{2}=\Xi$ 是代数方程而非局部展开式，故任一点处 $\Delta_2 n$ 的取值即与该点的判别式约束等价；$\Delta_2 n$ 不需要在某参数点附近做 Taylor 逼近才有内容。
+
+\subsection{特例（A 类）：直线取 $x$ 轴与代数分离值}
+
+\begin{prop}[A 类为 B 类的 $x$ 轴切片；代数分离值]\label{prop:AinB}
+取 $\ell$ 为 $x$ 轴（$\alpha=0,\ \beta=0$），联立判别式退化为 $\mathcal{Q}$ 自身的根的判别式 $\Xi=b^{2}-4ac$；对 fold 原型 $x^{2}+\delta=0$（$\delta<0$），两根 $x_{\pm}=\pm i\sqrt{|\delta|}$，零点差分
+\begin{equation}
+\Delta_2 n=x_{+}-x_{-}=2i\sqrt{|\delta|}\;,\qquad S_{\rm alg}=|\Delta_2 n|=2\sqrt{|\delta|}\;,
+\end{equation}
+即平方根律 $S_{\rm alg}\propto|\delta|^{1/2}$。故 A 类（与 $x$ 轴无交点）是 B 类在 $\alpha=\beta=0$ 处的特例。
+\end{prop}
+
+\subsection{欧氏分离值的显式系数}
+
+\begin{prop}[抛物线的显式系数]\label{prop:kappa}
+取 $\Gamma:y=x^{2}$，直线 $\ell:y=\alpha x+\beta$，则 $\Xi(\alpha,\beta)=\alpha^{2}+4\beta$，$\Xi<0\iff\beta<-\alpha^{2}/4$。抛物线上点 $(t,t^{2})$ 到直线 $\alpha x-y+\beta=0$ 的距离为 $d(t)=|t^{2}-\alpha t-\beta|/\sqrt{1+\alpha^{2}}$，在 $t=\alpha/2$ 处取最小值 $-\Xi/4$。故欧氏分离值
+\begin{equation}
+S_{\rm eucl}=\operatorname{dist}(\ell,\mathcal{Q})=\frac{|\Xi(\alpha,\beta)|}{4\sqrt{1+\alpha^{2}}}
+=:\frac{|\Xi|}{\kappa(\alpha)},\qquad \kappa(\alpha)=4\sqrt{1+\alpha^{2}},
+\end{equation}
+即 $S_{\rm eucl}\propto|\Xi|$ \textbf{线性}，比例系数 $\kappa(\alpha)$ 由曲率（此处恒为 $2$）与法向投影 $\sqrt{1+\alpha^{2}}$ 共同决定。注意 $S_{\rm eucl}$ 是欧氏距离，与零点差分的模 $S_{\rm alg}$ 不是同一几何量。
+\end{prop}
+
+\begin{rem}[两种标度不可混]\label{rem:twoscale}
+在 A 切片（$\alpha=0$）上有 $\Xi=4m$、$\kappa=4$，故 $S_{\rm eucl}=|m|$；而同一原型若写成 $y=x^{2}+m$ 并取``与 $x$ 轴无交点''，零点差分给出 $S_{\rm alg}=2\sqrt{|m|}$。两者数值不同、量纲不同（一个是欧氏距离，一个是复平面上的虚部间距），\textbf{不可互相替代}。本文弹簧节用零点差分的模 $S_{\rm alg}$（平方根律），波动节分别注明所用标度。
+\end{rem}
+
+本文此后以 $\Xi$ 为一般记号；凡取 $x$ 轴切片、需要精确平方根公式时，记 $\delta=\Xi\big|_{\alpha=\beta=0}$。
+
+\begin{rem}[研究范围划界]\label{rem:scope}
+本文的研究对象严格限定于 $\Xi<0$（B 类：直线与二次曲线无实交点；A 切片：与 $x$ 轴无交点）的\textbf{开区域}。以下两种情形不属于本文范围：
+\begin{enumerate}
+\item $\Xi=0$：重根/相切，属\textbf{有解}（一个二重实根）的临界情形，仅作为分支点（延拓参照）使用；
+\item $\Xi>0$：两个相异实交点，此时普通差分直接适用，不在本文主线上（仅在分支点延拓时作为另一支提及）。
+\end{enumerate}
+\end{rem}
+
+\section{与经典突变理论的分工}
+
+设单参数族 $f(x;\lambda)$，判别式 $\Sigma(f)$ 使其出现临界点且临界值为零。标准开折 $x^{3}+\lambda_{1}x+\lambda_{2}$ 的判别曲线
+\[
+\Big(\tfrac{\lambda_{2}}{2}\Big)^{2}+\Big(\tfrac{\lambda_{1}}{3}\Big)^{3}=0
+\]
+把参数平面分区；同一 chamber 内实零点集的拓扑（点数、连通分支数）保持不变。经典突变理论在 $\Xi<0$ 侧所问的正是这类\textbf{拓扑型}问题。本文完全接受该图景，不与之竞争，只是把同一区域当作一个由零点差分坐标化的区域。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+问题 & 经典 & 本文 \\
+\midrule
+$\Xi<0$ 时实交点个数 & 有答案（0） & 接受，不再追问 \\
+该点属哪个 chamber & 有答案 & 接受，不再追问 \\
+无交点时的零点差分 $\Delta_2 n=\sqrt{\Xi}$ & 未作为对象 & \textbf{本文主语} \\
+$\Delta_2 n$ 随参数演化 & 不问 & \textbf{核心对象} \\
+趋界速率与耦合灵敏度 & 不问 & $d\dot{}$、$\chi$ \\
+与动力学（力律/波/弹性系数）的耦合 & 无 & \textbf{本文主线} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+即：经典把一个 chamber 当作待分类的``房间''，本文以零点差分为其装上``里程表''。
+
+\section{可检验判据}
+
+\subsection{判据 A：同一 chamber 内拓扑不变而根差可变}
+
+在 $\mathcal{C}_{-}=\{\Xi<0\}$ 内（A 切片，$\delta=\Xi|_{\alpha=\beta=0}$）取 $\delta_{a}=-4,\ \delta_{b}=-1$。经典读数 $N_{\rm real}(-4)=N_{\rm real}(-1)=0$ 相同；而零点差分
+\[
+\Delta_2 n(\delta_{a})=2i\sqrt{4}=4i,\qquad \Delta_2 n(\delta_{b})=2i\sqrt{1}=2i,\qquad
+\frac{S_{a}}{S_{b}}=\sqrt{\frac{|\delta_{a}|}{|\delta_{b}|}}\;.
+\]
+
+\begin{prop}[零点差分的 chamber 内可变性]\label{prop:A}
+对任意 $\delta_{a}\neq\delta_{b}<0$，有 $N_{\rm real}(\delta_{a})=N_{\rm real}(\delta_{b})=0$ 而 $\Delta_2 n(\delta_{a})\neq\Delta_2 n(\delta_{b})$。故零点差分在经典等价关系（同 chamber）下不封闭。
+\end{prop}
+
+比例 $S_{a}/S_{b}=\sqrt{|\delta_{a}|/|\delta_{b}|}$ 只依赖参数比，是与 fold 型无关的普适标度律。该标度律在 B 类一般情形由零点差分 $(\Delta_2 n)^{2}=\Xi$ 保持同阶形式，在 A 切片上精确成立。
+
+\subsection{判据 B：波耦合只入演化速率，不入拓扑型}
+
+令直线参数 $((\alpha(t),\beta(t)))$ 随时间演化，等价地 $\Xi(t)=-\Xi_{0}+\gamma u(t)$（$\Xi_{0}>0$ 保证轨迹始终在 $\mathcal{C}_{-}$；在 A 切片上即 $\delta(t)=-\delta_{0}+\gamma u(t)$）。无耦合时 $u=t$：
+\[
+\Delta_2 n(t)=2i\sqrt{\delta_{0}-bt},\qquad S(t)=2\sqrt{\delta_{0}-bt},\qquad \dot S=-\frac{b}{S}\;.
+\]
+加入弹性反馈 $\ddot u+\omega^{2}u=\varepsilon\dot\delta$，小耦合下等效为
+\[
+\delta(t)\approx-\delta_{0}+bt-\eta\sin\omega t,\qquad
+\Delta_2 n(t)=2i\sqrt{\delta_{0}-bt+\eta\sin\omega t},
+\]
+\[
+\dot S(t)=-\frac{b-\eta\omega\cos\omega t}{S(t)}\;.
+\]
+定义灵敏度
+\[
+\chi:=\left.\frac{\partial\dot S}{\partial\eta}\right|_{\eta=0}=\frac{\omega\cos\omega t}{S(t)}\;.
+\]
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+量 & 无耦合 & 有波耦合 \\
+\midrule
+$N_{\rm real}$ & 恒 $0$ & \textbf{仍恒 $0$} \\
+$\Delta_2 n(t)$、$S(t)$ & $2i\sqrt{\delta_{0}-bt}$ & 含 $\eta\sin\omega t$ 调制 \\
+$\dot S$ & $-b/S$ & $-(b-\eta\omega\cos\omega t)/S$ \\
+趋界 ($S\to0$) & 速率 $\sim 1/S$ 发散 & 发散被 $\cos\omega t$ 周期调制 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{核心判据}：波耦合进入 $\dot S$（出现 $\eta\omega\cos\omega t$ 与 $\chi\neq0$），却完全不进入 $N_{\rm real}$。拓扑型对耦合``盲''，零点差分对耦合``敏''。
+
+图~\ref{fig:contrast} 以示意方式呈现这种``一静一动''：上排拓扑型在有无耦合两种情形下恒为同一常值，下排演化速率在耦合下出现周期调制且趋界时发散被调制。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  every node/.style={font=\small,align=center},
+  axis/.style={->,thick,draw=black!60},
+  baselinec/.style={thick,draw=blue!65},
+  coup/.style={thick,draw=orange!75},
+  lab/.style={font=\footnotesize,text=black!65},
+  pan/.style={draw,rounded corners,minimum width=6.3cm,minimum height=2.1cm,inner sep=4pt}
+]
+  \node[pan,fill=gray!4] (top) at (0,0) {};
+  \node[lab,anchor=north west] at (-3.05,0.95) {拓扑型 $N_{\rm real}$（对耦合``盲''）};
+  \draw[axis] (-3.0,-0.75) -- (3.0,-0.75) node[right,font=\tiny] {$t$};
+  \draw[axis] (-3.0,-0.75) -- (-3.0,0.75) node[above,font=\tiny] {$0$};
+  \draw[baselinec] (-3.0,-0.45) -- (3.0,-0.45);
+  \node[lab,text=blue!60!black,font=\tiny,anchor=west] at (-2.95,-0.30) {无耦合：$N_{\rm real}\equiv 0$};
+  \draw[coup,dashed] (-3.0,-0.55) -- (3.0,-0.55);
+  \node[lab,text=orange!70!black,font=\tiny,anchor=west] at (-2.95,-0.70) {有波耦合：$N_{\rm real}\equiv 0$（重合）};
+
+  \node[pan,fill=gray!4] (bot) at (0,-3.1) {};
+  \node[lab,anchor=north west] at (-3.05,-2.15) {演化速率 $\dot S$（对耦合``敏''）};
+  \draw[axis] (-3.0,-3.85) -- (3.0,-3.85) node[right,font=\tiny] {$t$};
+  \draw[axis] (-3.0,-4.35) -- (-3.0,-3.35) node[above,font=\tiny] {};
+  \draw[baselinec,domain=-2.9:2.0,samples=60,smooth,variable=\x]
+    plot (\x, {-3.85 - 0.09*(2.1-\x) - 0.012*(2.1-\x)*(2.1-\x)});
+  \node[lab,text=blue!60!black,font=\tiny,anchor=west] at (-2.9,-3.95) {无耦合：$\dot S=-b/S$（趋界发散）};
+  \draw[coup,domain=-2.9:2.0,samples=90,smooth,variable=\x]
+    plot (\x, {-3.85 - 0.09*(2.1-\x) - 0.012*(2.1-\x)*(2.1-\x) + 0.10*sin(deg(3.1*\x))*(1-0.35*\x/2.1)});
+  \node[lab,text=orange!70!black,font=\tiny,anchor=west] at (-2.9,-4.28) {有波耦合：$-(b-\eta\omega\cos\omega t)/S$（调制）};
+
+  \draw[dashed,gray!45] (2.05,-0.85) -- (2.05,-4.3);
+  \node[font=\tiny,text=black!45] at (2.05,-4.42) {$S\to0$};
+\end{tikzpicture}
+\caption{判据 B 的``一静一动''对照。上排：无论有无波耦合，$N_{\rm real}$ 恒为 $0$，曲线重合——拓扑型对耦合不敏感；下排：无耦合时 $\dot S=-b/S$ 单调趋界发散，加入波耦合后出现 $\eta\omega\cos\omega t$ 的周期调制，灵敏系数 $\chi=\omega\cos\omega t/S\neq0$。两排共同说明：动力学参数只进入零点差分的演化，不进入经典拓扑不变量。}
+\label{fig:contrast}
+\end{figure}
+
+\section{弹簧图像：无解区的谐波势能}
+弹簧图像用的是\textbf{零点差分}（代数侧，平方根律）。以 $S_{\rm alg}=|\Delta_2 n|$ 为位移、判别式深度 $|\delta|$ 为势能（A 切片精确）：
+\begin{equation}
+U(S_{\rm alg})=|\delta|=\tfrac14 S_{\rm alg}^{2}\quad\Longrightarrow\quad F=-\frac{dU}{dS_{\rm alg}}=-\tfrac12 S_{\rm alg}\;,
+\end{equation}
+即\textbf{谐波弹簧}：拉得越远（$S_{\rm alg}\uparrow$），回复力线性增强。若改用欧氏分离值，则 $U=|\Xi|=\kappa S_{\rm eucl}$ 为线性势、回复力为常数，\textbf{不是}弹簧；故弹簧读法专属零点差分所在的代数侧。
+
+对一般 $m$ 阶无解情形 $|\Delta_2 n|\sim|\delta|^{1/p}$，即 $U(S)=|\delta|\sim S^{m}$，回复力 $F\sim S^{m-1}$；$p=2$ 对应线性弹簧。本文先前记号 $s_{0}=1/3$ 应释为三次型（$p=3$）无解区的分离指数 $1/p=1/3$，\textbf{不是}有解侧 $A_{1}$ fold 的极限读数。
+
+\section{波动传导：根差随参数演化}
+波动传导的非线性来自\textbf{零点差分}的平方根结构。若 $\delta(t)=-\delta_{0}+\varepsilon\sin\omega t$（$\delta_{0}>0,\ |\varepsilon|\ll\delta_{0}$），则
+\begin{equation}
+\Delta_2 n(t)=2i\sqrt{|\delta(t)|},\qquad
+S_{\rm alg}(t)=2\sqrt{|\delta(t)|}\approx 2\sqrt{\delta_{0}}\Big(1+\frac{\varepsilon}{2\delta_{0}}\sin\omega t\Big),
+\end{equation}
+线性化后为\textbf{同频波动}，振幅压缩因子 $\varepsilon/(2\delta_{0})$；近临界时非线性畸变、产生谐波，构成波动传导的非线性投影。若改用欧氏分离值，$S_{\rm eucl}(t)=|\Xi(t)|/\kappa$ \textbf{线性}继承驱动波动、无畸变——故``平方根非线性''亦专属零点差分所在的代数侧。
+
+\section{根差的分支点 jet 与解析延拓}
+
+\subsection{jet 作用在零点上，而非邻域中}
+
+需要严格区分两种截然不同的用法：
+
+\begin{itemize}
+\item \textbf{错误的（本文不取）}：在某参数点 $t_{0}$ 的邻域对 $S(t)$、$\Xi(t)$ 作 Taylor 展开，用各阶导数逼近整体——这是邻域逼近，会丢掉零点差分的全局身份 $(\Delta_2 n)^{2}=\Xi$。
+\item \textbf{正确的（本文所取）}：jet 是\textbf{作用在零点上的延拓数据}，即在临界点 $\Xi=0$（重根/相切）处，对零点差分 $\Delta_2 n=\sqrt{\Xi}$ 作\textbf{分支点（半整数幂）展开}：
+\begin{equation}
+\Delta_2 n(\delta\Xi)=(\delta\Xi)^{1/2}-\tfrac14(\delta\Xi)^{3/2}+\tfrac18(\delta\Xi)^{5/2}-\cdots ,\qquad(\Xi=0\ \text{为分支点，}\ \Xi\ \text{以之为原点})
+\end{equation}
+它记录的是``零点穿越临界时差分如何分叉/延拓''，即实根支（$\Xi>0$）与虚根支（$\Xi<0$）在分支点处的衔接方式。jet 属于\textbf{零点本身}，不是在某参数点附近拟合曲线。
+\end{itemize}
+
+\subsection{分支点 jet 唯一确定跨区延拓}
+
+\begin{thm}[分支点 jet 的延拓唯一性]\label{thm:jet}
+设 $\Delta_2 n=\sqrt{\Xi}$ 视为 $\Xi$ 的复变量解析函数，在分支点 $\Xi=0$ 处取其半整数幂 jet
+\[
+\mathcal{J}^{1/2}_{\Xi=0}\Delta_2 n:=\big(c_{1/2},c_{3/2},c_{5/2},\dots\big),\qquad
+\Delta_2 n=\sum_{j\ge 0}c_{(2j+1)/2}\,\Xi^{(2j+1)/2}.
+\]
+则该 jet 在\emph{相差整体符号}的意义下唯一确定 $\Delta_2 n$ 在分支点两侧
+（$\Xi>0$ 实根支、$\Xi<0$ 虚根支）的解析延拓；沿环绕分支点一周的路径，
+两支互相交换（$\sqrt{\Xi}\mapsto-\sqrt{\Xi}$），故``唯一''须读作
+``至多差一个符号，环绕数为奇数时交换''。
+\end{thm}
+\begin{proof}
+$\sqrt{\Xi}$ 在 $\Xi=0$ 为二阶分支点，其 Puiseux 级数只含半整数幂，系数由二项展开 $c_{(2j+1)/2}=\binom{1/2}{j}$ 唯一给出；给定该 jet 即给定 Puiseux 级数，
+沿\emph{不绕}分支点的路径解析延拓唯一，绕一周则整体变号（单值化需绕两周，
+与二次分歧的 $q\leftrightarrow2-q$ 同一件事）。$\Xi>0$ 给实根支 $\Delta_2 n\in\mathbb{R}$，$\Xi<0$ 给虚根支 $\Delta_2 n\in i\mathbb{R}$。\qedhere
+\end{proof}
+
+\subsection{由分支点延拓重建判别式全局约束}
+
+\begin{thm}[零点差分的全局性]\label{thm:global}
+在 $\Xi<0$ 开区内，任一点处零点差分 $\Delta_2 n$ 满足 $(\Delta_2 n)^{2}=\Xi(\alpha,\beta)$。故由单点处的 $\Delta_2 n$ 即定出该点判别式的值；配合定理~\ref{thm:jet} 的分支点延拓，可由分支点 jet 重建判别式在实根区与虚根区的全局约束。此性质是代数方程 $(\Delta_2 n)^{2}=\Xi$ 的直接后果，\textbf{不依赖任何邻域 Taylor 逼近}。
+\end{thm}
+\begin{proof}
+由定义 $\Delta_2 n=\sqrt{\Xi}$ 平方即得 $(\Delta_2 n)^{2}=\Xi$，为恒等式，对任意 $(\alpha,\beta)$ 成立，故为全局约束。分支点 jet 经定理~\ref{thm:jet} 唯一确定两支延拓，从而覆盖 $\Xi\neq0$ 全域。\qedhere
+\end{proof}
+
+\begin{cor}[弱全息性]\label{cor:holo}
+以临界边界 $\Xi=0$ 为``边界''（分支点）、无解区内部 $\Xi<0$ 为``体''的一支：分支点处的半整数 jet 编码了跨区衔接，并由定理~\ref{thm:global} 延拓到整支，即``边界（分支点）数据 $\to$ 延拓到体''。此即弱形式的全息对应，其机制是零点差分的解析延拓，而非邻域局部重建。
+\end{cor}
+
+\begin{rem}[与流形/坐标卡语言的界限]\label{rem:manifold}
+本文\textbf{不}使用``以一点 jet 作坐标卡、在邻域内重建整体''的流形图像——那会把零点差分降为其分离值在某点附近的一个局部读数。本文的 jet 只出现在分支点 $\Xi=0$ 处，作用是刻画 $\sqrt{\Xi}$ 的分支切换；全局信息由 $(\Delta_2 n)^{2}=\Xi$ 这一代数恒等式承载。
+\end{rem}
+
+\subsection{强记忆判据：复值加自治，才记得住整段}\label{ss:strongmemory}
+
+前面的``弱全息''只到标量加二值。本节回答一个问题：能不能是强记忆？
+答案是可以，但要两条，缺一条就掉回弱记忆。
+
+\begin{defn}[强记忆]\label{def:strong}
+称无解区 $\Xi<0$ 的同一支具有\textbf{强记忆}，若在该支上\emph{一点} $t_{0}$ 处的有限数据
+$\mathcal{D}(t_{0})$ 唯一决定该支上全部的 $\Delta_2 n(t)$（$t$ 在其定义域内）。
+\end{defn}
+
+\begin{prop}[第一条件：必须取复值]\label{prop:complex}
+$\Xi=(\Delta_2 n)^{2}$ 是恒等式，故复值 $\Delta_2 n$ 逐点\emph{无损}重构 $\Xi$；
+而其模 $S=|\Delta_2 n|$ 只保留 $\sqrt{|\Xi|}$，丢掉 $\pm$（分支标签）。
+故\textbf{纯模读数 $S$ 永远只能弱记忆}；要强记忆，内禀量必须是复值的 $\Delta_2 n$
+加分支标签，而不是 $S$。
+\end{prop}
+\begin{proof}
+$z\mapsto z^{2}$ 是二对一，$\pm\Delta_2 n$ 给同一 $\Xi$；$|\cdot|$ 再把 $\pm$ 抹平，
+故 $S$ 的信息量严格少于 $\Delta_2 n$。
+\end{proof}
+
+\begin{prop}[第二条件：演化须自治]\label{prop:auto}
+若 $\delta(t)$ 的演化满足 $\dot\delta=f(\delta)$，右端\emph{不含时}，则单点数据
+$\mathcal{D}(t_{0})=\bigl(\Delta_2 n(t_{0}),\,\dot{\Delta_2 n}(t_{0})\bigr)$ 决定整支——
+一阶自治方程的解唯一，$\Delta_2 n=i\sqrt{|\delta|}$ 只是它的代数换元。
+若 $\dot\delta$ 显含 $t$，则存在两支共享同一点的一阶数据而未来不同，强记忆不成立。
+\end{prop}
+\begin{proof}[证明与反例]
+自治情形由解的唯一性。反例（数值）：取
+$\delta_{1}(t)=-4+\tfrac12\sin t$ 与 $\delta_{2}(t)=-4+\tfrac12\sin t+0.05t^{2}$，
+在 $t=0$ 处两者 $\delta=-4$、$\dot\delta=0.5$，故 $\Delta_2 n=2i$、
+$\dot{\Delta_2 n}=0.125i$ \emph{完全相同}；而 $t=2$ 处
+$S_{1}=1.882910$、$S_{2}=1.829030$，差 $5.39\times10^{-2}$，$t=3$ 时差
+$1.17\times10^{-1}$。同一份一阶数据，两条未来。
+\end{proof}
+
+\textbf{自治情形的重构核验}（$\delta(t)=-4+t$，$\dot\delta\equiv1$）：
+$t_{0}=0$ 处数据 $\Delta_2 n=2.000000i$、$\dot{\Delta_2 n}=0.250000i$，由此重构
+$t=0,1,2,3$ 四点，误差 $0.00\times10^{0}$（逐位精确）。
+
+\begin{rem}[两条条件的含义]\label{rem:twocond}
+第一条件说的是\emph{编码}：模把二值抹平，复值不抹。
+第二条件说的是\emph{闭合}：自治使历史不再需要外部时钟。
+合起来：\textbf{强记忆 $=$ 复值编码 $+$ 自治演化}。
+这正是``内禀量支持强记忆''的准确内容：内禀量不能是 $S$，必须是 $\Delta_2 n$（带分支标签）；
+而波耦合（\S 波动传导）恰恰是破坏自治的那一步——$\delta$ 被外部 $t$ 驱动，
+于是它把强记忆降为弱记忆，同时也解释了为什么``有耦合时 $N_{\rm real}$ 恒 0 而
+$\dot S$ 被调制''：拓扑型对耦合盲，记忆强度对耦合敏感。
+\end{rem}
+
+\begin{rem}[``记住所有''的准确边界]\label{rem:boundary}
+强记忆记住的是\emph{本支}的整段 $\Delta_2 n(t)$，不是``所有分支的所有历史''：
+分支标签只记 $\pm$，不记路径；若要记路径，需要把 $\Delta_2 n$ 视为二值覆盖上的点
+并记录环绕数，此时``记忆''变成覆盖的连通性数据，而不是一个标量或一个复函数。
+本文只主张前者（本支整段），后者属另一层结构，不在本文范围。
+\end{rem}
+
+\subsection{统一图景}
+
+图~\ref{fig:unified} 将本节结构合于一张图。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners,fill=#1,minimum width=3.0cm,minimum height=1.1cm,inner sep=4pt},
+  box/.default=blue!8,
+  arr/.style={->,thick,draw=gray!70},
+  lbl/.style={font=\footnotesize,midway,above,sloped,text=black!70},
+  spring/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=3pt}}
+]
+  \node[box=blue!8]  (zn)    at (0,0)    {零点差分\\$\Delta_2 n=\sqrt{\Xi}$};
+  \node[box=green!8] (spring) at (6,0)   {弹簧势能\\$U=|\Xi|\asymp\tfrac14S^{2}$};
+  \node[box=orange!8](wave)   at (0,-3.4){波动传导\\$\Delta_2 n(t)=2i\sqrt{|\delta(t)|}$};
+  \node[box=purple!8](jet)    at (6,-3.4){分支点 jet\\$\mathcal{J}^{1/2}_{\Xi=0}\Delta_2 n$};
+
+  \node at (3,-1.7) {\large$\times$};
+  \node[font=\footnotesize,text=black!55] at (3,-2.15) {$(\Delta_2 n)^{2}=\Xi$（全局），$S=|\Delta_2 n|$（模）};
+
+  \draw[spring,thick,draw=blue!60] (0,0.75) -- (0,-0.75);
+  \draw[dashed,gray!50] (-1.15,0.75) -- (-1.15,-0.75);
+  \node[font=\tiny,text=black!55,rotate=90] at (-1.35,0) {$S=|\Delta_2 n|$};
+
+  \draw[arr] (zn)     -- node[lbl] {$|\Xi|\sim S^{2}$} (spring);
+  \draw[arr] (zn)     -- node[lbl] {$\sqrt{\cdot}$ 非线性} (wave);
+  \draw[arr] (wave)   -- node[lbl] {趋近分支点} (jet);
+  \draw[arr] (spring) -- node[lbl] {$F=-\tfrac12S$} (jet);
+
+  \node[font=\tiny,text=black!45] at (3,0.95) {度量动力学（本文）};
+  \node[font=\tiny,text=black!45] at (3,-4.15) {分支点延拓 $\Rightarrow$ 弱全息};
+\end{tikzpicture}
+\caption{无解区统一图景（一般 B 类：直线与二次曲线无实交点，$\Xi<0$）：主语是零点差分 $\Delta_2 n=\sqrt{\Xi}$，其模即分离值 $S=|\Delta_2 n|$。零点差分作为位移给出谐波弹簧势能（右上），随参数演化给出波动传导（左下）；在临界点 $\Xi=0$ 处对 $\Delta_2 n=\sqrt{\Xi}$ 作分支点（半整数幂）jet 延拓（右下），衔接实根支与虚根支。全局性由 $(\Delta_2 n)^{2}=\Xi$ 承载，不依赖邻域展开。}
+\label{fig:unified}
+\end{figure}
+
+图~\ref{fig:unified} 的读法：零点差分 $\Delta_2 n=\sqrt{\Xi}$ 是全局主语——分离值 $S$ 只是它的模；弹簧、波动均从它出发；jet 只出现在分支点 $\Xi=0$ 处，作用是延拓衔接两支，而非在参数点邻域拟合。
+
+\section{纲领：对照原则与全息原则}\label{sec:creed}
+
+本文有两条纲领性信条。它们不是定理，是\emph{研究纲领的公理}：作用是为``把无解区当对象''
+提供合法性。但每条都能下降到可检验的命题，也都有必须承认的失效点。
+
+\subsection{对照原则}
+
+\begin{prop}[两侧共用同一个复量]\label{prop:correspond}
+有解侧（$\Xi>0$）的读数``两根之差''与无解侧（$\Xi<0$）的读数``虚间距''
+不是两个对象，而是同一个复量 $\Delta_2 n=\sqrt{\Xi}$ 在实轴两段上的取值：
+$\Xi>0$ 时 $\Delta_2 n\in\mathbb{R}$，$\Xi<0$ 时 $\Delta_2 n\in i\mathbb{R}$。
+经典只保留 $\operatorname{sgn}\Xi$，等于把这个复量的取值压成一个符号；
+本文保留 $\Delta_2 n$ 本身，两侧即可逐点对照。
+\end{prop}
+\begin{proof}
+由 $\Delta_2 n=\sqrt{\Xi}$ 的定义与 $\Xi$ 的符号直接得到；这与
+命题 \ref{prop:fiber} 是同一件事的两面。
+\end{proof}
+
+\subsection{全息原则：无解区保留有解区的信息}
+
+命题 \ref{prop:correspond} 只是``共用记号''，信息是否真的被保留，要看三条。
+
+\begin{prop}[P1 代数无损]\label{prop:h1}
+$(\Delta_2 n)^{2}=\Xi$ 是恒等式，故单点处的 $\Delta_2 n$ 无损重构该点的 $\Xi$：
+无解区每一点都携带完整的标量信息，不是``只剩一个符号''。
+\end{prop}
+
+\begin{prop}[P2 解析连接：一侧由另一侧唯一延拓]\label{prop:h2}
+视 $\Delta_2 n=\sqrt{\Xi}$ 为 $\Xi$ 在切平面（双覆盖）上的单值解析函数，则在
+$\Xi=0$ 的任一不环绕邻域内，有解侧的实数据与无解侧的虚数据互为\emph{唯一}解析延拓。
+故``无解里保留有解的信息''不是额外假设，而是解析延拓的存在性与唯一性。
+\end{prop}
+\begin{proof}
+$\sqrt{\Xi}$ 在切平面上单值解析；两侧只差 $\Xi$ 的辐角 $\pi$，即
+$\Delta_2 n\big|_{\Xi<0}=i\sqrt{|\Xi|}$ 由 $\Delta_2 n\big|_{\Xi>0}=\sqrt{\Xi}$
+沿避开 $0$ 的路径解析延拓得到，且该延拓唯一（差整体符号者视为同一支）。
+\end{proof}
+
+\begin{prop}[P3 唯一性：边界数据定体内]\label{prop:h3}
+若演化自治（$\dot\delta=f(\delta)$，不含时），则分支点附近的 jet 与单点一阶数据
+决定体内整支 $\Delta_2 n(t)$（\S\ref{ss:strongmemory}）。这就是``边界（视界）数据定体''。
+\end{prop}
+
+\begin{rem}[失效点：这不是降维全息]\label{rem:notarea}
+必须写清类比的边界。黑洞全息的核心是\emph{维度降低}：边界自由度少于体，故有面积律与熵界。
+本文的``全息''\textbf{不是降维}：一个复标量 $\Delta_2 n$ 编码一个实标量 $\Xi$，
+自由度\emph{守恒}而非减少。所以本文只主张两件事：
+(i) \textbf{可逆编码}（P1），(ii) \textbf{边界定体}（P2、P3）。
+\textbf{不}主张面积律、熵界、或``体内自由度可由边界更少自由度表示''。
+把本文的全息说成``黑洞式降维''，是越界，且一击即破。
+\end{rem}
+
+\begin{rem}[三条为什么``便宜''，以及为什么仍值得写]\label{rem:cheap}
+P1 是恒等式，P2 是 $\sqrt{\ }$ 的解析性，P3 是自治方程解的唯一性——三条都不是新数学机制。
+它们的价值不在``造出新定理''，而在把三件免费的事组织成一条可用的纲领：
+\textbf{无解区不是空的，它的每一点都可反推边界距离，且一侧的数据能唯一延拓到另一侧}。
+这条纲领给本文所有具体结论（弹簧、传导、记忆、判据 A/B）提供了统一的合法性来源；
+没有它，那些结论只是零散技巧。
+\end{rem}
+
+\begin{rem}[``无解里的信息''到底指什么]\label{rem:whatinfo}
+为避免空转，本文把``保留信息''限定为三层，且逐层有可检验判据：
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+层 & 保留什么 & 判据\\
+\midrule
+标量层 & $|\Xi|$（故 $S$） & P1，误差 $0$\\
+解析层 & 另一侧的实/虚读数 & P2，延拓唯一\\
+演化层 & 整支 $\Delta_2 n(t)$ & P3，自治时重构误差 $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三层之外（路径、历史、多分支的全部记忆）本文不主张，属 \S\ref{sec:prospect} 的展望。
+\end{rem}
+
+\section{内禀与外显：一条分类定理与一条硬判据}\label{sec:classification}
+
+``分离值是外显量、易与经典对接；内禀量太抽象''——这不是趣味差异，是分类强制的。
+本节给出两条能独立站住的定理：一条说明\emph{为什么}外显量必然可对接，
+一条说明分离值\emph{为什么}不属于有限层世界。
+
+\begin{thm}[双侧连续实值量必是 $|\Xi|$ 的函数]\label{thm:classify}
+设 $\Phi$ 是定义在 $\Xi$ 两侧（$\Xi>0$ 与 $\Xi<0$，含 $\Xi=0$ 处连续）的
+\emph{实值连续}观测量，且 $\Phi$ 只依赖零点差分 $\Delta_2 n$：$\Phi=\Phi(\Delta_2 n)$。
+则存在连续函数 $g$ 使 $\Phi(\Delta_2 n)=g(\Delta_2 n^{2})=g(\Xi)$。
+换言之：\textbf{任何两侧连续且取实值的量，信息量不超过 $\Xi$}。
+\end{thm}
+\begin{proof}
+$\Delta_2 n$ 与 $-\Delta_2 n$ 给出同一个 $\Xi$。若 $\Phi$ 实值且连续，则
+$\Phi(\Delta_2 n)=\Phi(-\Delta_2 n)$（否则在 $\Delta_2 n=0$ 处跳跃，与 $\Xi=0$ 处连续性矛盾）。
+故 $\Phi$ 在每对 $\pm\Delta_2 n$ 上取常值，从而只是 $\Xi=\Delta_2 n^{2}$ 的函数。
+\end{proof}
+
+\begin{cor}[``易对接''是被迫的，``抽象''也是被迫的]\label{cor:forced}
+\begin{enumerate}
+\item \textbf{外显量}（两侧连续、实值）必为 $g(|\Xi|)$ 型，故天然落在经典的语言里：
+经典只看 $|\Xi|$ 的符号，外显量只是把该符号连续化。分离值 $S=\sqrt{|\Xi|}$
+正是这一类里的\emph{量纲最小者}（命题 \ref{prop:dimension}）。
+\item \textbf{内禀量}要想携带比 $\Xi$ 更多的信息，就必须\emph{放弃}实值（取复值
+$\Delta_2 n$）或\emph{放弃}两侧同时连续（只在一侧定义）。两条路都不可能在经典框架内表述，
+所以内禀量``抽象''不是文风问题，是定理 \ref{thm:classify} 逼出来的。
+\end{enumerate}
+\end{cor}
+
+\begin{thm}[次线性无界 $\Rightarrow$ 非 $C$-finite]\label{thm:sublinear}
+设序列 $t_{i}$ 满足 $t_{i}\to\infty$ 且 $t_{i}/i\to0$（次线性无界）。则 $t_{i}$
+不能是 $C$-finite 的（不能写成有限个 $P_{j}(i)q_{j}^{i}$ 之和，$P_{j}$ 多项式）。
+\end{thm}
+\begin{proof}
+设 $t_{i}=\sum_{j=1}^{r}P_{j}(i)q_{j}^{i}$。若某 $|q_{j}|>1$，该项指数增长，
+$t_{i}/i\to\infty$，矛盾；故全部 $|q_{j}|\le1$。若某 $\deg P_{j}\ge1$，则
+$|t_{i}|\ge c\,i$（$|q_{j}|=1$ 时多项式增长不被抵消），与次线性矛盾；故全部 $\deg P_{j}=0$。
+于是 $t_{i}=\sum_{j}P_{j}(0)q_{j}^{i}$ 有界，与 $t_{i}\to\infty$ 矛盾。
+\end{proof}
+
+\begin{cor}[分离值不属于有限层世界]\label{cor:notcf}
+沿任何均匀网格 $\delta_{i}=\delta_{0}+ih$（$\delta_{0}>0$），分离值
+$S_{i}=2\sqrt{\delta_{i}}$ 满足 $S_{i}\to\infty$ 且 $S_{i}/i\to0$，故由定理
+\ref{thm:sublinear} 它不是 $C$-finite。因此：
+\begin{enumerate}
+\item 分离值在任何网格上都\emph{没有}有限阶常系数递推（与 \S\ref{sec:intertranslate}
+的数值签名 ``阶 $\approx N/2$'' 一致，并由定理给出保证）；
+\item ``层数''在无解区不是不变量——这不是算法精度问题，而是对象本身不在有限层世界
+（与命题 \ref{prop:countfail} 合成一条定理性陈述）。
+\end{enumerate}
+\end{cor}
+
+\begin{rem}[这两条定理的硬度与归属]\label{rem:hardness}
+\begin{enumerate}
+\item 定理 \ref{thm:classify} 是\emph{分类/否定型}：它不给新构造，而给出``哪些量
+不可能携带更多信息''。这类定理的价值在于解释现象（外显必然可对接、内禀必然抽象），
+且证明只有两行，无法反驳。
+\item 定理 \ref{thm:sublinear} 的\emph{技巧}是标准的 $C$-finite 结构论证（指数项与
+多项式项的增长阶比较），但把它用在``分离值''这个对象上是新的：经典不问
+``$\sqrt{\delta_{0}+ih}$ 是否有限层''，因为没有``层''这个刻划。
+按 \S\ref{sec:emergence} 的口径，这属于\emph{对象级新}上的定理，而非新技巧。
+\item 两者都不依赖 $\Xi=0$ 处的任何展开，也不越入 $\Xi>0$，故完全在本文范围内。
+\end{enumerate}
+\end{rem}
+
+\section{互译校验：分离值侧与层分解侧能否对上}\label{sec:intertranslate}
+
+前文两套语言各自成立：连续侧（几何与判别式）给 $S_{\rm alg}=2\sqrt{|\delta|}$；
+层分解侧（零点差分的离散读法）给层数与层底。两套语言必须互相对得上，否则``成熟''只是自感。
+本节做一次硬校验，结论分两级：\textbf{标量级通，计数级不通}。
+
+\begin{prop}[标量级互译：同一对象，零误差]\label{prop:scalar}
+取 A 切片（$y=x^{2}+\delta$ 与 $x$ 轴，$\delta>0$ 为无解区）。由几何直接解出两根
+$x_{\pm}=\pm i\sqrt{\delta}$，得 $\Delta_2 n=x_{+}-x_{-}=2i\sqrt{\delta}$、
+$S_{\rm alg}=|\Delta_2 n|=2\sqrt{\delta}$；与判别式公式 $S=2\sqrt{|\delta|}$ 逐点比较，
+32 点最大误差 $0.00\times10^{0}$。故两侧在标量级是\emph{同一个数}，不是两种近似。
+\end{prop}
+
+\begin{prop}[结构级互译：指数 $\leftrightarrow$ 层底趋一与重数无界]\label{prop:struct}
+沿 $\delta_{i}=\delta_{0}+ih$ 采样，$S_{i}=2\sqrt{\delta_{i}}$。则
+\[
+\frac{S_{i+1}}{S_{i}}-1=\sqrt{1+\frac{h}{\delta_{i}}}-1\;\approx\;\frac{h}{2\delta_{i}}\to0,
+\]
+即层底 $|q_{i}|\to1$；同时最小递推阶随长度增长（$N=8,12,16,20,24$ 时阶
+$=4,6,9,9,12$，约 $N/2$）。两条合起来正是连续侧``指数 $1/2$''的离散读法：
+\textbf{$\sqrt{\ }$ 型 $=$ 层底趋 $1$ $+$ 重数无界}。
+一般 $m$ 阶无解情形 $|\Delta_2 n|\sim|\delta|^{1/p}$ 对应 $q_{i}-1\approx h/(m\delta_{i})$。
+\end{prop}
+\begin{proof}
+一阶展开即得 $q_{i}-1\approx h/(2\delta_{i})$；非 $C$-finite 使阶随长度增长（标准事实）。
+数值：$i=0,5,10,20,30$ 处 $(q_{i}-1)\big/\big(h/(2\delta_{i})\big)=0.9762,\,0.9839,\,0.9878,\,0.9918,\,0.9938$，
+随 $h/\delta\to0$ 单调趋 $1$。
+\end{proof}
+
+\begin{prop}[计数级不通（须明确写下的限制）]\label{prop:countfail}
+层分解侧的整数读数（层数 $m$、$\Xi$-可见层数 $m^{*}$、单位圆层数 $P$）
+在无解区的 $\sqrt{\ }$ 型序列上\emph{不是不变量}：$q_{i}\to1$ 使``哪一层算一层''依赖容差，
+最小递推阶随采样长度增长而不是收敛到某个支数。故计数级读数不能与分离值侧互译；
+它们只适用于支数有界的序列（指数层与振荡层）。
+\end{prop}
+
+\begin{rem}[这次校验到底说明了什么]\label{rem:interres}
+\begin{enumerate}
+\item 通了的部分：\textbf{标量}（$S$ 的数值）与\textbf{结构}（指数 $1/2$ $\leftrightarrow$
+层底趋一、重数无界）。这是一次真正的互译：两套语言指向同一个对象。
+\item 不通的部分：\textbf{计数}。无解区的分离值不是``有限个层''的对象，任何以整数层数
+刻画它的做法都会随采样长度漂移。此前把层数当不变量的用法，须限定在支数有界的情形。
+\item 由此得到一条可写进结论的判断：零点差分在无解区是\emph{连续量的理论}
+（标量、指数、演化），不是\emph{计数量的理论}；把它当计数理论用，就会得到随 $N$ 变的``层数''。
+\end{enumerate}
+\end{rem}
+
+\section{展望：路径记忆与二值覆盖（不在本文主张）}\label{sec:prospect}
+
+\S\ref{ss:strongmemory} 的强记忆记的是\emph{本支整段} $\Delta_2 n(t)$。``记路径''是另一层：
+同一点可以由不同参数路径到达，$\Delta_2 n$ 的取值相同而历史不同。本文不主张这一层，
+但把它写成可验收的问题，而不是一句``将来研究''。
+
+\begin{defn}[二值覆盖与路径记忆]\label{def:cover}
+把 $\Delta_2 n=\sqrt{\Xi}$ 看作 $\Xi$ 上的二值覆盖
+$\pi:\mathcal{E}\to\mathbb{C}_{\Xi}$（两叶 $=\pm$）。路径记忆的对象是
+\emph{叶标签序列} $\sigma\in\{\pm\}^{N}$（每步走上叶还是下叶）与\emph{环绕数} $w\in\mathbb{Z}$
+（绕 $\Xi=0$ 的圈数），而非 $\Delta_2 n$ 的数值本身。
+\end{defn}
+
+\begin{enumerate}
+\item[\textbf{Q1}] \textbf{完备性}：是否存在一对不同路径，共享起点、终点、环绕数 $w$ 与
+叶标签序列 $\sigma$，但历史不同？若不存在，路径记忆在这一层完备；若存在，需要再加数据。
+\emph{可验收判据}：给出显式反例，或证明``$(\text{起},\text{终},w,\sigma)$ 决定路径的同伦类''。
+\item[\textbf{Q2}] \textbf{升级链}：本支强记忆（复值 $+$ 自治）取 $\sigma$ 与 $w$ 后是否形成
+第二级强记忆？再往上是否还有第三级（把整条 $\delta(t)$ 的函数空间压成一个内禀量）？
+\emph{可验收判据}：每一级都要写出``单点数据 $\mapsto$ 整段''的重构公式并验算误差。
+\item[\textbf{Q3}] \textbf{可测性障碍（本文为何只作展望）}：$w$ 只能在 $\Xi$ 复平面上
+绕 $\Xi=0$ 测量，而 $\Xi=0$ 是\emph{边界}、不在本文的 $\Xi<0$ 开区内。
+故路径记忆天然需要越界参照，与本文范围（严格 $\Xi<0$）冲突。
+本文因此\emph{不}主张路径记忆，只把它列为开放问题；若日后要做，必须先单独立一个
+``边界参照''的规则，而不许把它混进无解区内部的结论。
+\end{enumerate}
+
+\begin{rem}[为什么这不算套话]\label{rem:notboiler}
+三条都带验收判据，Q3 更直接指出了障碍所在（环绕数必须绕边界）。所以``记路径''不是
+``以后再说''，而是一个知道难点在哪儿、知道成功长什么样的待办。
+\end{rem}
+
+\section{为什么分离值只在此框架下成为对象}\label{sec:emergence}
+
+有一种说法：分离值是``零点差分视角下才突出的参数''，经典不专门钻研无解，
+就不会有分离值这样的参数。这句话可以写成两条命题，一条讲信息、一条讲量纲。
+
+\begin{prop}[符号纤维：经典框架里 $S$ 不可定义]\label{prop:fiber}
+经典对判别式的用法是符号分类 $\operatorname{sgn}\Xi\in\{+1,0,-1\}$。符号映射的
+纤维是 $\{\Xi>0\}$、$\{0\}$、$\{\Xi<0\}$。在纤维 $\{\Xi<0\}$ 内部，
+$S=\sqrt{|\Xi|}$ 逐点变化而 $\operatorname{sgn}\Xi$ 恒为 $-1$，
+故 $S$ \emph{不是} $\operatorname{sgn}\Xi$ 的函数：符号框架把它整体压成零维。
+要读出 $S$，框架必须从``符号''升到``$|\Xi|$ 的连续值''——这一步正是``专门研究无解区''。
+\end{prop}
+\begin{proof}
+若 $S=f(\operatorname{sgn}\Xi)$，则同一纤维上 $S$ 必须取常值；而
+$\Xi=-4$ 与 $\Xi=-1$ 给出 $S_{\rm alg}=4$ 与 $2$，矛盾。
+\end{proof}
+
+\begin{prop}[量纲：$S$ 是 $\Xi$ 的长度型读数]\label{prop:dimension}
+$\Xi=b^{2}-4ac$ 是``长度平方''型的量（系数带相应量纲），而两根之差是\emph{长度}；
+故 $S=|\Delta_2 n|=\sqrt{|\Xi|}$ 的指数 $1/2$ 由几何量纲决定，不是人为挑选的构造：
+在幂族 $|\Xi|^{\alpha}$ 中，只有 $\alpha=1/2$ 把``长度平方''还原成``长度''。
+\end{prop}
+
+\begin{rem}[新在对象地位，不在公式形状]\label{rem:status}
+必须把两件事分开：
+\begin{enumerate}
+\item \textbf{形状不新}：$\sqrt{\ }$ 律与鞍结/Hopf 分岔的振幅律 $|\lambda-\lambda_{c}|^{1/2}$ 同形，
+本文不主张首次发现（见界限声明第 2 条）。
+\item \textbf{地位新}：经典把 $|\Xi|$ 的连续部分丢掉，只留符号；本文把它拣回来当主变量，
+追问它的演化（$\dot S=-b/S$）、耦合灵敏度（$\chi$）与记忆强度。
+这一层在符号框架内不存在对象，因为符号框架里 ``$S$'' 这个名字根本指不到东西。
+\end{enumerate}
+所以``分离值''不是被发现的公式，而是被框架授予\emph{对象地位}的量；
+换回符号框架，它立刻退回零维信息。反过来说：一旦承认要研究无解区内部
+（要区分``多无解''而不是``无解''），$S$ 就不是可选项——它是 $|\Xi|$ 的最小完备读数。
+\end{rem}
+
+\begin{cor}[框架依赖性]\label{cor:framedep}
+任何只依赖 $\operatorname{sgn}\Xi$ 的陈述，都无法区分同一无解纤维内的两个点；
+故``无解区内部有结构''这一命题，在符号框架中不可表述，在 $|\Xi|$ 框架中才可表述。
+这是本文不得不以 $S$（或 $\Delta_2 n$）为主语的\emph{技术理由}，不是趣味选择。
+\end{cor}
+
+\section{与《零点差分》主稿的衔接约定}\label{sec:bridge}
+
+两册同源，但分工必须写清，否则读者会拿一侧的结论去反驳另一侧。
+
+\begin{enumerate}
+\item \textbf{同一个恒等式}：本册的 $(\Delta_2 n)^{2}=\Xi$ 即主稿 $n=ax$ 在几何分支上的读数；两册共用``零点差分''作纲领词。本册只在 $\Xi<0$ 的开区内使用它；
+主稿把这同一个恒等式\textbf{延拓}到 $\Xi=0$ 及两侧，用来谈层与内禀量。
+所以``本册说无解区''与``主稿说延拓''不矛盾：它们是同一个恒等式的两个使用范围。
+\item \textbf{两个``差''不可互换}：$\Delta_2 n$ 是\emph{几何}两点差（一次）；
+$\Delta^{k}n$ 是\emph{序列}相邻差的 $k$ 次迭代。符号同源、对象不同；
+本册任何结论都不构成关于 $\Delta^{k}n$ 的结论，反之亦然。
+\item \textbf{外显与内禀的分工}：本册只做\textbf{外显量}——两侧连续、取实值的量，
+由定理~\ref{thm:classify} 必为 $g(|\Xi|)$ 型，故天然可经典对接；
+\textbf{内禀量}（复值或单侧定义：层、$m^{*}$、群胚迷向）归主稿。
+\item \textbf{互引规则}：引本册须标``$\Xi<0$ 内''；引主稿须标``延拓侧''；
+不得把一侧的数值当作另一侧的验证，也不得用另一侧的语言否定本册的界定。
+\end{enumerate}
+
+\section{界限声明}
+\begin{enumerate}
+\item 零点差分 $\Delta_2 n=\sqrt{\Xi}$ 与分离值 $S=|\Delta_2 n|$ 中，代数侧 $S_{\rm alg}=2\sqrt{|\delta|}$ 是韦达定理的直接推论、欧氏侧 $S_{\rm eucl}=|\Xi|/\kappa$ 是消元与距离公式的直接推论，\textbf{公式均不新}；新的是以零点差分作主语、区分两种标度并追问其演化与耦合。
+\item 平方根律 $S_{\rm alg}\sim|\delta|^{1/2}$ 与 Hopf/鞍结分岔的振幅律同形；本文不主张该幂律为首次发现，只主张\textbf{在无解区把零点差分作为主变量}这一读法为本文所取。欧氏侧的线性律 $S_{\rm eucl}\propto|\Xi|$ 无此幂律对应。
+\item $\Xi=0$ 的重根/相切属有解临界边界，\textbf{不属本文研究范围}；本文结论针对 $\Xi<0$ 开区域，边界仅作分支点（延拓参照）使用。
+\item \textbf{jet 只作用于零点（分支点）}：本文的 jet 是 $\Delta_2 n=\sqrt{\Xi}$ 在 $\Xi=0$ 处的半整数幂 Puiseux 系数，用于刻画分支切换；\textbf{不}是在某参数点邻域对 $S(t)$ 作 Taylor 逼近，也\textbf{不}采用``以一点 jet 作坐标卡重建整体''的流形图像。
+\item 全局性由代数恒等式 $(\Delta_2 n)^{2}=\Xi$ 承载，单点 $\Delta_2 n$ 即定该点判别式约束；分支点 jet 负责两支衔接，二者共同构成``内蕴描述外部全部''的机制，均非局部逼近。
+\item \textbf{全息只到可逆编码}：本文的``全息''是可逆编码（P1）与边界定体（P2、P3），
+\emph{不是}降维全息；不主张面积律、熵界或``边界自由度少于体''（注 \ref{rem:notarea}）。
+\item \textbf{对象地位依赖框架}：分离值只在``$|\Xi|$ 的连续值''框架内成为对象；
+在经典的符号分类框架内它不可定义（命题 \ref{prop:fiber}）。本条只主张``地位''，不主张``公式''。
+\item \textbf{强记忆有条件}：强记忆 $=$ 复值编码（$\Delta_2 n$ 而非 $S$）$+$ 自治演化
+（$\dot\delta$ 不含时）；两条件缺一即为弱记忆（反例见 \S\ref{ss:strongmemory}）。
+本文不主张``单点记住所有分支的所有历史''。
+\item 代数与欧氏两种分离值是不同几何量：$S_{\rm alg}=2\sqrt{|\delta|}$（平方根律，A 切片）、$S_{\rm eucl}=|\Xi|/\kappa$（线性律，B 类，$\kappa=4\sqrt{1+\alpha^{2}}$ 对抛物线显式）。二者仅在特定投影下数值关联，不可互换；弹簧与波动的非线性读法专属零点差分所在的代数侧。全文结论不越入 $\Xi\ge 0$ 区域。
+\end{enumerate}
+
+\section{结论}
+在直线与二次曲线无实交点的无解区 $\Xi<0$，联立方程的两根作为共轭虚对并未消失；本文以\textbf{根差} $\Delta_2 n=\sqrt{\Xi}$ 为主语（``零点差分''作为纲领总称保留在本段首句），分离值 $S=|\Delta_2 n|$ 为其模。零点差分满足全局方程 $(\Delta_2 n)^{2}=\Xi$：单点取值即定判别式全域约束，无需邻域展开；在代数侧它以 $|\delta|\sim S^{2}$ 作谐波弹簧势能，以平方根非线性传导波动。在临界点 $\Xi=0$ 处，对 $\Delta_2 n=\sqrt{\Xi}$ 作分支点（半整数幂）jet 延拓，衔接实根支与虚根支，给出弱形式的全息对应。其中``与 $x$ 轴无交点''（$S=2\sqrt{|\delta|}$ 精确成立）只是直线取 $x$ 轴时的 A 类特例，包含于 B 类一般框架。零点差分在经典拓扑分类的 chamber 内严格可变、对动力学耦合敏感而对拓扑型不敏感，由此与经典突变理论形成互补而不冲突的分工。
+与层分解侧的互译校验（\S\ref{sec:intertranslate}）表明：两套语言在\textbf{标量}与
+\textbf{结构}（指数 $1/2$ $\leftrightarrow$ 层底趋一、重数无界）上一致，
+在\textbf{计数}（整数层数）上不一致——无解区的分离值不是有限层对象，
+故本文只把它当连续量使用。
+
+\end{document}

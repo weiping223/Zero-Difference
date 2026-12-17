@@ -1,0 +1,700 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{criterion}[theorem]{判据}
+\newtheorem{principle}[theorem]{原则}
+
+\renewcommand{\proofname}{证明}
+
+\title{零点差分：零的内部结构、无解区延拓与差分塔读数}
+\author{（作者信息）}
+\date{2026年12月17日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+经典在方程无解处（$a=0,\ b\ne C$；判别式 $\Xi<0$）止步。本文在经典止步处保留零点差分，把它作为有内部结构的对象继续读，建立了一个与经典互照的读数系统。本文给出三点结果。
+
+(i) \textbf{两层定义与一个特例吻合}：参数层零点差分 $n=C-b$，判别式层根差 $\Delta_2 n=\sqrt{\Xi}$；在 $y=x^2+1$ 与 $y=\alpha x+\beta$ 的交点问题中，交点间距 $d=x_2-x_1=\sqrt{\delta}$，即 $\Delta_2 n$ 的实值分支。这一吻合为强识别（两层差分塔的函子）的研究提供了接缝；附录~\ref{app:functor} 证明保层函子存在当且仅当 $\Delta_2 n_i=cn_i+d$，一般曲线--直线族不满足，其障碍（Puiseux 半整数幂、分支点阶、上同调类、对齐依赖）成为可读的内部结构。
+
+(ii) \textbf{层数良定义性与差分塔读数}：基于 Petkov\v{s}ek--Zakraj\v{s}ek 的精确 iff，层分解唯一当且仅当探针序列非几何交错；差分塔读数 $s_0=(\Delta^2d)^2/(\Delta^3d\cdot\Delta d)$ 在光滑分离下取刚性值 $(\alpha-1)/(\alpha-2)$（$\alpha=2/3$ 给 $1/4$，慢变调制改不了）；在非光滑分离 $d=|t-t^*|^\gamma$ 下 $s_0=F(\alpha,\text{光滑性},\theta,i_0)$（双参数对齐），对齐格 $(\theta,i_0)=(0,0)$ 给 $\approx0.5355$，半格 $(\theta,i_0)=(0.5,0)$ 给 $\approx0.4020$，变号格 $(\theta,i_0)=(0.3,-2)$ 给 $\approx-0.1748$。故 $s_0$ 同时编码“幂指数 + 平滑性 + 对齐”的联合信息。
+
+(iii) \textbf{虚值分支上的 $s_0$ 是分支不变量}：设 $d$ 属实值分支，$i\,d$ 属虚值分支（$\Xi$ 变号）。差分算子实线性，故 $\Delta^k(i\,d)=i\,\Delta^k d$；$s_0$ 的分子与分母各含 $i^2=-1$，相消，故 $s_0(i\,d)=s_0(d)=(\alpha-1)/(\alpha-2)$。因此 $s_0$ 是分支不变量：它在两分支上严格同值，分支信息由 $\Delta_2 n$ 自身的相位携带。
+
+\textbf{延拓结构}：全局恒等式 $(\Delta_2 n)^2=\Xi$；分支点 jet 唯一确定跨区延拓；延拓上同调测无解区拼接障碍（二次族 $H^0=0$、$H^1=\mathbb{R}$，附录~\ref{app:cohomology-calc}）；函子障碍与代数族半整数约束（附录~\ref{app:functor}、\ref{app:algebraic}）。
+
+\textbf{虚零点解}：按阶 $0$／像支／轴支／洞型／像锁死分层，阶只取 $0,1,2,\infty$；参数层 $k=0$ 仅对线性函数 $F(x)=ax+b$ 开放（形式门槛原则~\ref{pri:linear-gate}）；除像锁死外四类都给出虚零点解。
+
+\textbf{总原则}：经典工具（差分算子、Newton 公式、Puiseux 展开、上同调、blow-up）一概可用，一律延拓使用——按它在无解区测什么来定性，不按它在经典中原本在哪一侧被定义来定性。全文定位为与经典互照的读数系统。
+
+\medskip
+\noindent\textbf{关键词：} 零点差分；差分塔；无解区；延拓使用；内部入口；层数唯一性；分离动力学；虚值分支；对齐条件；虚零点解；形式门槛
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{引言}
+
+经典体系对无解区的态度是判定即终止：一元一次方程 $ax+b=C$ 在 $a=0,\ b\ne C$ 时判为无解，联立判别式 $\Xi<0$ 时判为无实交点。本文在判定之后继续读：\textbf{零点差分自身仍有可读的内部结构}。
+
+一元一次方程 $ax+b=C$ 的标准讨论为：
+\[
+a\ne0:\ x=\frac{C-b}{a};\qquad
+a=0,\ b=C:\ x\ \text{任意};\qquad
+a=0,\ b\ne C:\ \text{无解}.
+\]
+二次情形同理：联立判别式 $\Xi>0$ 两实交点，$\Xi=0$ 相切（一实解、二重），$\Xi<0$ 无实交点。这两处“无解”是本文的研究主场。
+
+本文的立场是：\textbf{零点差分与经典互照，无解处保留有解信息}。具体说：
+
+\begin{enumerate}
+\item 经典在 $a=0,\ b\ne C$（以及 $\Xi<0$）处止步；本文保留零点差分，作为零点内部的结构坐标；
+\item 外部量（解 $x=n/a$、交点间距的实值分支 $d$）在退化处断裂，断裂点本身就是零点内部的入口；
+\item 差分塔 $\Delta^k n_i$ 是内部读数；分离动力学中的 $s_0$ 是零点差分在临界断裂处的差分塔读数，与内部读数并列。
+\end{enumerate}
+
+\begin{principle}[经典工具延拓使用]\label{pri:extend}
+本文使用的差分算子、Newton 前向公式、Petkov\v{s}ek--Zakraj\v{s}ek 判据、Puiseux 展开、上同调、blow-up 等均为经典工具，但\textbf{一律按“延拓使用”定性}：即按它们在无解区（$a=0$ 或 $\Xi<0$）中测什么来定位，不按它们在经典中原本在哪一侧被定义来定位。主语始终是零点差分，不滑向它的模 $S=|\Delta_2 n|$、不滑向解 $x=n/a$。
+\end{principle}
+
+\textbf{研究范围}：本文主场在\textbf{两层无解处}——参数层 $a=0,\ b\ne C$（一次族），判别式层 $\Xi<0$（曲线--直线族）。这两层不是同一件事：前者是解 $x=n/a$ 的分母退化，后者是根差 $\Delta_2 n=\sqrt\Xi$ 离开实轴；二者由命题~\ref{prop:unify} 的特例 $d=\sqrt\delta$ 在同一对象上相接。退化点 $a=0$ / $\Xi=0$ 作分支点与极限参照。有解侧（$\Xi>0$，实根、重数、chamber 拓扑）属经典领地，该侧结果见附录~\ref{app:beyond}，作对照。越界研究亦能得新东西，但不是本文重点。
+
+全文把“证明是计算”视为定理的标准形式。奇点理论中 A$_1$、A$_2$ 分类建立后，大量定理的证明就是计算不变量与分叉行为。判定定理的标准是内容，不是证明方式。
+
+\section{符号约定}\label{sec:notation}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.60\textwidth}}
+\toprule
+符号 & 含义 \\
+\midrule
+$\Delta$ & 差分算子：$\Delta f_i:=f_{i+1}-f_i$（只作算子） \\
+$\Xi$ & 联立判别式 $\Xi(\alpha,\beta)=b^2-4ac$ \\
+$\delta$ & A 切片判别式 $\delta=\Xi\big|_{\alpha=\beta=0}$ \\
+$n_i$ & 参数层零点差分值 $C_i-b_i$ \\
+$\Delta n_i$ & 序列差分（\textbf{必须带下标} $i$） \\
+$\Delta^k n_i$ & $k$ 次序列差分迭代 \\
+$\Delta_2 n$ & 几何层根差 $\sqrt{\Xi}$（\textbf{不带序列下标}） \\
+$d$ & $\Delta_2 n$ 的实值分支\textbf{序列}，用于第~\ref{sec:separation}、\ref{sec:nonsmooth}、\ref{sec:imaginary}~节（分离动力学）；虚值分支记 $i\,d$ \\
+$S=|\Delta_2 n|$ & 分离值（根差的模，派生量） \\
+$S_{\rm alg}=2\sqrt{|\delta|}$ & 代数分离值（平方根律） \\
+$S_{\rm eucl}=|\Xi|/\kappa$ & 欧氏分离值（线性律，$\kappa=4\sqrt{1+\alpha^2}$） \\
+$\alpha,\ \beta$ & 直线 $y=\alpha x+\beta$ 的斜率、截距（\textbf{禁用} $k,m$） \\
+$m$ & 层数（内部侧专用；不与截距混） \\
+$q_j$ & 层底 \\
+$\lambda$ & 探针率 \\
+$p$ & 无解情形的重阶 $|\Delta_2 n|\sim|\delta|^{1/p}$ \\
+$s_0$ & 差分塔读数 $(\Delta^2 d)^2/(\Delta^3 d\cdot\Delta d)$ \\
+$(\theta,i_0)$ & 对齐双参数：尖点相对采样节点的偏移 $\theta$，窗口中心索引 $i_0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{四条硬规则}：
+(1) 不带下标的 $\Delta n$ 一律不写——序列差分写 $\Delta n_i$（必须带 $i$），根差写 $\Delta_2 n$；
+(2) $\Delta$ 只作差分算子，判别式只写 $\Xi$；
+(3) 直线参数一律 $\alpha,\beta$，$\boldsymbol{k,m}$ 禁用——$k$ 是差分阶、$m$ 是层数；
+(4) $d$ 只作 $\Delta_2 n$ 的实值分支（$\Xi>0$），虚值分支写 $i\,d$，跨 $\Xi=0$ 一律用 $\Delta_2 n$ 或 $S$。
+
+\textbf{术语词典}：
+\begin{itemize}
+\item \emph{零点差分}（总称）：含参数层 $n_i=C_i-b_i$ 与判别式层根差 $\Delta_2 n=\sqrt\Xi$；
+\item \emph{根差}：特指 $\Delta_2 n=\sqrt\Xi$，不带序列下标；
+\item \emph{分离值}：$S=|\Delta_2 n|$，根差的模，派生量；
+\item \emph{实值分支／虚值分支}：$d=\sqrt\Xi\,|_{\Xi>0}\in\mathbb R$ 与 $i\,d=\sqrt\Xi\,|_{\Xi<0}\in i\mathbb R$，同一 $\Delta_2 n$ 的两个侧别记法；
+\item \emph{差分塔读数}：$s_0=(\Delta^2d)^2/(\Delta^3d\cdot\Delta d)$，对序列（带步长 $h$）定义；
+\item \emph{对齐}：双参数 $(\theta,i_0)$——$\theta$ 是尖点相对采样节点的偏移（$0\le\theta<1$），$i_0$ 是窗口中心索引。
+\end{itemize}
+
+\section{零点差分：两层定义与一个特例吻合}\label{sec:def}
+
+\begin{definition}[参数层零点差分]\label{def:param}
+对方程族 $E_i:\ a_ix+b_i=C_i$，取 $\Delta^0n_i:=n_i:=C_i-b_i$。当 $a_i\ne0$ 时 $n_i=a_ix_i$；当 $a_i=0$ 时方程退化为 $0\cdot x_i=n_i$。
+\end{definition}
+
+\begin{definition}[判别式层根差]\label{def:disc}
+对曲线 $\mathcal Q$ 与直线族 $\ell$，联立消元得二次方程，其判别式 $\Xi$。定义根差
+\[
+\Delta_2 n:=\sqrt{\Xi},\qquad\text{即}\qquad(\Delta_2 n)^2=\Xi.
+\]
+$\Xi>0$ 时 $\Delta_2 n\in\mathbb R$ 为两实交点间距；$\Xi<0$ 时 $\Delta_2 n\in i\mathbb R$；$\Xi=0$ 时 $\Delta_2 n=0$。
+\end{definition}
+
+\begin{proposition}[一个特例吻合]\label{prop:unify}
+取 $C:y=x^2+1$ 与 $L:y=\alpha x+\beta$，交点满足 $x^2-\alpha x+(1-\beta)=0$，$\delta=\alpha^2-4(1-\beta)$。两交点间距
+\[
+d=x_2-x_1=\sqrt{\delta}=\Delta_2 n\big|_{\text{实值分支}}.
+\]
+即：在此特例中，交点间距 $d$ 等于根差 $\Delta_2 n$ 的实值分支。
+\end{proposition}
+\begin{proof}
+韦达定理 $x_1+x_2=\alpha,\ x_1x_2=1-\beta$，故 $d^2=(x_1+x_2)^2-4x_1x_2=\alpha^2-4(1-\beta)=\delta$。
+\end{proof}
+
+\begin{remark}[特例吻合的意义]\label{rem:weak-ident}
+命题~\ref{prop:unify} 证了一个特例的数值吻合：$d=\sqrt\delta$。它把参数层差分塔 $\Delta^k n_i$ 与判别式层根差 $\Delta_2 n$ 在 $d=\sqrt\delta$ 处接在一起，为强识别（函子 $F:\mathsf{参数层塔}\to\mathsf{判别式层塔}$）的研究提供了接缝。附录~\ref{app:functor} 证明：保层函子存在当且仅当 $\Delta_2 n_i=cn_i+d$（定理~\ref{thm:functor}）；一般曲线--直线族不满足（推论~\ref{cor:functor-obstruction}），其障碍——Puiseux 半整数幂（定理~\ref{thm:puiseux}）、分支点阶、上同调类、对齐依赖——成为可读的内部结构（注~\ref{rem:functor-object}）。
+\end{remark}
+
+\begin{remark}[分离值的派生地位]\label{rem:secondary}
+$S:=|\Delta_2 n|$ 是根差的模：取模丢共轭相位、丢两根身份。本文主语始终是零点差分或根差本身。
+\end{remark}
+
+\section{差分塔与内部分层}\label{sec:tower}
+
+\begin{definition}[差分塔]\label{def:tower}
+对序列 $n_i$：
+\[
+\Delta^0 n_i:=n_i,\qquad \Delta^{k+1}n_i:=\Delta^k n_{i+1}-\Delta^k n_i.
+\]
+等价地 $\Delta^k n_i=\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}n_{i+j}$。
+\end{definition}
+
+\begin{proposition}[分解]\label{prop:decomp}
+$\Delta^k n_i=\Delta^k C_i-\Delta^k b_i$。
+\end{proposition}
+
+\begin{proposition}[零化]\label{prop:annihilate}
+若 $n_i$ 是 $i$ 的 $d$ 次多项式，则 $\Delta^{d+1}n_i\equiv0$，且 $\Delta^d n_i\equiv d!\,(\text{首项系数})$。
+\end{proposition}
+
+\begin{theorem}[Newton 前向公式]\label{thm:newton}
+$n_{i+j}=\sum_{k=0}^{j}\binom{j}{k}\Delta^k n_i$。窗口 $(n_i,\dots,n_{i+k})$ 与 $(\Delta^0n_i,\dots,\Delta^kn_i)$ 之间是双射。
+\end{theorem}
+
+\begin{corollary}[各阶独立]\label{cor:indep}
+$\Delta^0,\Delta^1,\Delta^2,\dots$ 作为算子线性无关。
+\end{corollary}
+
+\begin{remark}[标准性与作用]\label{rem:standard}
+命题~\ref{prop:decomp}--\ref{cor:indep} 是有限差分演算的标准结论，为后续节提供内部量的载体。按原则~\ref{pri:extend}，差分算子在此是延拓使用——不用于“一点邻域 Taylor 逼近”，而用于“从序列的整层结构读取分层信息”。
+\end{remark}
+
+\begin{remark}[停层]\label{rem:stop-open}
+差分塔可以逐层无限剥下，本文不设终止层。全文的有限 $k$ 使用到三阶为止（$s_0$ 只由 $\Delta d,\Delta^2d,\Delta^3d$ 构成，天然局部，无需停层）。一般情形的停层判据（停在哪、是否依赖读数、是否存在一致停层）登记为继续研究方向~\ref{item:stop}。
+\end{remark}
+
+\section{内部量与外部量：入口与分支点参照}\label{sec:internal}
+
+\begin{criterion}[内/外判据]\label{cri:internal}
+设 $q$ 为方程族（或曲线--直线族）上的量，参数含 $a$（或含 $\Xi$）。
+\begin{itemize}
+\item $q$ 是\textbf{内部量}，若它在退化处（$a=0$ / $\Xi=0$）上有定义、取值；
+\item $q$ 是\textbf{外部量}，若它在退化处发散或断裂。
+\end{itemize}
+\end{criterion}
+
+\begin{proposition}\label{prop:list}
+按判据~\ref{cri:internal}：
+\begin{enumerate}
+\item $n_i=C_i-b_i$、$\Delta^k n_i$（$k\ge0$）：内部量；
+\item $\Delta_2 n=\sqrt{\Xi}$：内部量（$\Xi<0$ 时取纯虚，自身合法）；
+\item $x_i=n_i/a_i$：外部量（$a=0$ 断裂）；
+\item 交点间距的实值分支 $d=\sqrt\delta$（$\delta>0$）：外部量（$\delta\to0^+$ 时趋零，$\delta<0$ 时离开实轴）。
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[内部入口与分支点参照]\label{rem:entry}
+两个位置各有明确分工：
+\begin{itemize}
+\item \textbf{内部入口}：参数层 $a=0$ 处的 $n=C-b$ 本身。这是外部量 $x=n/a$ 的断裂点，也是零点差分 $n$ 的定义点。
+\item \textbf{分支点参照}：判别式层 $\Xi=0$ 是根差 $\Delta_2 n=\sqrt{\Xi}$ 的分支点，作 Puiseux 延拓的参照点。相切（$\Xi=0$ 且实根）属经典侧，作有解侧对照（附录~\ref{app:beyond}）。
+\end{itemize}
+分离动力学中的 $d\to0$ 是外部量在临界点处的断裂，其差分塔读数（第~\ref{sec:separation}~节）是经典侧的新计算，与内部入口并列。
+\end{remark}
+
+\section{层数良定义性的精确判据}\label{sec:criterion}
+
+设探针序列为 C-finite 序列 $x_i=\sum_{j=1}^{m}B_j q_j^i$（$q_j$ 互异非零），层数即模态数 $m$。
+
+\begin{theorem}[层数唯一性判据]\label{thm:unique}
+以下三条等价：
+\begin{enumerate}
+\item[(a)] $x$ 的层分解唯一：$m$ 与各 $q_j$（从而 $B_j$）由数据唯一确定；
+\item[(b)] $1/x_i$ 不是 C-recursive；
+\item[(c)] $x$ 不是几何序列的交错（任意周期 $p\ge1$）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(b)$\iff$(c)：Petkov\v{s}ek--Zakraj\v{s}ek 精确 iff 的直接引用，原文表述为“$a$ 与 $1/a$ 同时 C-recursive $\iff$ $a$ 是一个或多个几何序列的交错”（C-recursive 的定义见原文定义~1；定理编号与出处见文献~\cite{PZ}）。原文“交错”允许多条几何序列，与本文 (c) 同义。
+
+(c)$\implies$否定 (a)：若 $x$ 是几何交错，则 $x$ 可同时读作 $m$ 项叠加与周期 $p$、底 $q_j^p$ 的交错，两种读法给出不同层数。
+
+否定 (c)$\implies$(a)：若 $x$ 非几何交错，则最小阶常系数递推唯一（首一化后），特征根唯一（即 $q_j$），Vandermonde 行列式非零给出 $B_j$ 唯一。
+\end{proof}
+
+\begin{proposition}[数据验证]\label{prop:data}
+Berlekamp--Massey 有理数精确算术：
+\begin{enumerate}
+\item $x_i=2^i+3^i+5^i$：$x$ 线性复杂度恒为 $3$；$1/x_i$ 复杂度随长度增长（$n=5,7,9,11,13$ 给 $3,4,5,6,7$）。故 $1/x$ 非 C-finite，层分解唯一，$m=3$。
+\item $z_i=3^i+\frac12(-3)^i$：$z$ 与 $1/z$ 复杂度同恒为 $2$，落在 iff 类内，层数不唯一。
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[定位]\label{rem:PZ-position}
+定理~\ref{thm:unique} 用 PZ 的 iff 把边界钉死：层数是良定义的不变量，当且仅当探针不是几何交错。两侧的分界是“读出来是否唯一”。
+\end{remark}
+
+\section{分离动力学：实值分支上的 $s_0$}\label{sec:separation}
+
+\subsection{分离图景与双标度}
+
+沿用命题~\ref{prop:unify} 的设定：$C:y=x^2+1$，$L:y=\alpha x+\beta$，$\delta=\alpha^2-4(1-\beta)$，$d=\sqrt\delta$（实值分支）。$\delta>0$ 两实交点，$\delta=0$ 切点，$\delta<0$ 无实交点（此时根差 $\Delta_2 n\in i\mathbb R$，见第~\ref{sec:imaginary}~节）。
+
+\begin{remark}[代数分离值与欧氏分离值]\label{rem:dual-scale}
+$d=\sqrt\delta$ 是代数分离值（平方根律）。欧氏分离值（直线到曲线的最短距离）对 $y=x^2$ 与 $y=\alpha x+\beta$ 为
+\[
+S_{\rm eucl}=\frac{|\Xi|}{4\sqrt{1+\alpha^2}}\qquad(\text{线性于 }|\Xi|),
+\]
+由曲率与法向投影共同决定，$\kappa=4\sqrt{1+\alpha^2}$ 显式。两者是不同几何量：本节 $s_0$ 专属代数侧。
+\end{remark}
+
+\subsection{力律幂次}
+
+把 $t$ 当时间，$d(t)=\sqrt{t^2-4}$。加速度
+\[
+a=\frac{d^2d}{dt^2}=-\frac{4}{(t^2-4)^{3/2}}=-\frac{4}{d^3}.
+\]
+一般地，若 $d\sim u^\alpha$（$u=t-t^*$），则 $a\sim d^{(\alpha-2)/\alpha}$。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\toprule
+几何 & $\alpha$ & $a\sim d^p$ & $p=(\alpha-2)/\alpha$ \\
+\midrule
+折点 $A_1$（$y=x^2$，线性参数） & $1/2$ & $d^{-3}$ & $-3$ \\
+非横截 $A_2$（$y=x^3$，$t^2$ 参数） & $2/3$ & $d^{-2}$ & $-2$ \\
+尖点 $A_2$（$y=x^3$，线性参数） & $1/3$ & $d^{-5}$ & $-5$ \\
+\bottomrule
+\end{tabular}
+\caption{力律幂次表（经典奇点理论标准内容，见附录~\ref{app:force}）}
+\label{tab:force}
+\end{table}
+
+\subsection{差分塔读数 $s_0$}
+
+\begin{definition}\label{def:s0}
+对序列 $d_i=d(t_i)$，定义差分塔读数
+\[
+s_0:=\frac{(\Delta^2d)^2}{\Delta^3d\cdot\Delta d}.
+\]
+\end{definition}
+
+\begin{proposition}[光滑情形的刚性]\label{prop:s0-alpha}
+若 $d(t)\sim u^\alpha$ 且 $d$ 在 $u=0$ 附近光滑（单侧幂律），则
+\[
+s_0=\frac{\alpha-1}{\alpha-2}.
+\]
+\end{proposition}
+\begin{proof}
+逐阶差分主导项 $\Delta^jd_i\sim\alpha(\alpha-1)\cdots(\alpha-j+1)u^{\alpha-j}h^j$，代入定义~\ref{def:s0}，$\alpha$ 与 $h$ 均抵消。
+\end{proof}
+
+\begin{theorem}[光滑情形的刚性：慢变调制改不了]\label{thm:rigid}
+设 $d(t)=t^{2/3}w(t)$，$w$ 慢变（$w'/w=o(1/t)$），$d\to0$。则 $s_0\to1/4$，与 $w$ 的具体形式无关。
+\end{theorem}
+\begin{proof}
+逐阶主导项 $d'\sim\tfrac23t^{-1/3}w$、$d''\sim-\tfrac29t^{-4/3}w$、$d'''\sim\tfrac8{27}t^{-7/3}w$。代入 $s_0=(d'')^2/(d'''d')$，$w^2$ 与 $t^{-8/3}$ 上下抵消，得 $s_0=4/81 \div 16/81=1/4$。
+\end{proof}
+
+\begin{corollary}[力律与 $s_0$ 的对应]\label{cor:force-s0}
+三次方反比（$\alpha=1/2$）给 $s_0=1/3$；平方反比（$\alpha=2/3$）给 $s_0=1/4$；五次方反比（$\alpha=1/3$）给 $s_0=2/5$。特别地：平方反比 $\iff\alpha=2/3\iff s_0=1/4$。
+\end{corollary}
+
+\begin{remark}[光滑情形的定位]\label{rem:rigid-position}
+光滑情形下 $s_0=(\alpha-1)/(\alpha-2)$ 是 $\alpha$ 的可逆函数，慢变调制改不了。光滑情形下 $s_0$ 是 $\alpha$ 的编码。独立信息在跳出光滑假设之后——见第~\ref{sec:nonsmooth}~节。
+\end{remark}
+
+\section{非光滑分离与对齐条件}\label{sec:nonsmooth}
+
+\begin{theorem}[非光滑分离的差分塔读数]\label{thm:nonsmooth}
+设 $d(t)=|t-t^*|^\gamma$，$\gamma\in(0,1)$（尖点，在 $t^*$ 处不可微）。\textbf{当尖点 $t^*$ 落在采样节点上}（$t^*=t_0$，即对齐 $\theta=0,i_0=0$），
+\[
+\boxed{s_0(0)=\frac{(2^\gamma-2)^2}{3^\gamma-3\cdot2^\gamma+3}.}
+\]
+特别地，$\gamma=2/3$ 时 $s_0\approx0.5355$。闭式的来源：采样 $t_i=ih$（$h$ 归一），$d_i=|i|^\gamma$；逐阶差分 $\Delta d_0=1$、$\Delta^2 d_0=2^\gamma-2$、$\Delta^3 d_0=3^\gamma-3\cdot2^\gamma+3$；代入 $s_0$，$h^\gamma$ 完全抵消。数值复核：$\gamma=2/3$ 时 $(2^{2/3}-2)^2/(3^{2/3}-3\cdot2^{2/3}+3)=0.17024/0.31788\approx0.5355$。
+\end{theorem}
+\begin{proof}
+采样 $t_i=t^*+ih$，$d_i=|i|^\gamma h^\gamma$。逐阶差分：
+\[
+\Delta d_0=h^\gamma,\quad \Delta^2d_0=(2^\gamma-2)h^\gamma,\quad \Delta^3d_0=(3^\gamma-3\cdot2^\gamma+3)h^\gamma.
+\]
+代入 $s_0(0)$，$h^\gamma$ 完全抵消，得公式。
+\end{proof}
+
+\begin{remark}[对齐条件：双参数 $(\theta,i_0)$]\label{rem:alignment}
+$s_0\approx0.5355$ 只在\textbf{对齐格} $(\theta,i_0)=(0,0)$ 时成立（尖点恰落在采样节点、窗口中心恰在尖点）。一般地，非光滑情形下
+\[
+s_0=F(\alpha,\text{光滑性},\theta,i_0),
+\]
+其中 $\theta\in[0,1)$ 是尖点相对采样节点的偏移，$i_0\in\mathbb Z$ 是窗口中心索引。单参数 $\theta$ 不够——$0.5$ 格与 $1.0$ 格同 $\theta$ 不同 $i_0$ 给不同值，证明 $i_0$ 是独立参数。光滑情形无尖点，无对齐问题，$s_0=1/4$ 对任何 $(\theta,i_0)$ 成立。
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$(\theta,i_0)$ & $(0,0)$ & $(0.5,0)$ & $(1.0,0)$ & $(0.3,-2)$ & $(-0.5,0)$ \\
+\midrule
+性质 & 对齐 & 半格 & 一格 & 变号 & 未定义（$\Delta d_0=0$） \\
+$s_0$（$\gamma=2/3$） & $0.5355$ & $0.4020$ & $0.3654$ & $-0.1748$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\caption{非光滑分离 $d=|t-t^*|^{2/3}$ 的 $s_0$ 随双参数对齐变化（$h\to0$ 极限）。变号格 $(\theta,i_0)=(0.3,-2)$ 给负值，因为 $\Delta^3 d_{-2}=0.7873>0$ 而 $\Delta d_{-2}=-0.6361<0$，分母为负。}
+\label{tab:alignment}
+\end{table}
+
+\begin{corollary}[$s_0$ 不是 $\alpha$ 的函数]\label{cor:independent}
+$\alpha=2/3$ 固定时，光滑给 $s_0=1/4$，非光滑对齐给 $0.5355$，非光滑变号给 $-0.1748$——三者不同。故 $s_0$ 不是 $\alpha$ 的函数。非光滑情形下 $s_0$ 依赖双参数对齐；对齐确定时给出定量读数。$s_0$ 编码“幂指数 + 平滑性 + 对齐”的联合信息。
+\end{corollary}
+
+\begin{remark}[$s_0$ 的三重编码]\label{rem:triple-encoding}
+$s_0$ 同时编码三个信息：
+\begin{itemize}
+\item 幂指数 $\alpha$：光滑情形下 $s_0=(\alpha-1)/(\alpha-2)$；
+\item 平滑性：$\alpha$ 固定时，光滑与尖点给不同值；
+\item 对齐：非光滑情形下，尖点与采样节点的相对位置 $(\theta,i_0)$ 改变 $s_0$（含变号）。
+\end{itemize}
+\end{remark}
+
+\section{虚值分支上的 $s_0$：分支不变性}\label{sec:imaginary}
+
+\textbf{本节的侧别声明}：第~\ref{sec:separation}、\ref{sec:nonsmooth}~节的 $s_0$ 计算是在 $\Xi>0$ 的\textbf{实值分支}上完成的，按判据~\ref{cri:internal} 属\textbf{外部量的经典侧读数}；本节证一条延拓定理，把该读数合法地搬到 $\Xi<0$ 的\textbf{虚值分支}上。按约定（符号表），虚值分支沿用同一序列记号 $i\,d$，$d$ 与 $i\,d$ 是同一 $\Delta_2 n$ 的两个侧别。标题所标的“无解区”由此不落空，而经典侧读数的地位也不被抹去——两者由下面的定理~\ref{thm:imaginary} 相接。
+
+问题：$\Xi<0$ 时根差 $\Delta_2 n=i\sqrt{|\Xi|}$，虚值分支上的差分塔读数与实值分支是否同值？
+
+\begin{lemma}[差分算子实线性]\label{lem:real-linear}
+对任意实序列 $u_i$ 与非零常数 $c$，$\Delta^k(c\,u_i)=c\,\Delta^k u_i$。特别地，取 $c=i$，$\Delta^k(i\,u_i)=i\,\Delta^k u_i$。
+\end{lemma}
+\begin{proof}
+$\Delta$ 作用于序列的线性组合，$\Delta(cu)_i=c(u_{i+1}-u_i)=c\Delta u_i$；迭代即得。
+\end{proof}
+
+\begin{lemma}[$s_0$ 的齐次性]\label{lem:homog}
+对任意非零常数 $c$ 与任意序列 $d_i$，
+\[
+s_0(c\,d)=s_0(d).
+\]
+\end{lemma}
+\begin{proof}
+由引理~\ref{lem:real-linear}，$\Delta^k(c\,d)=c\,\Delta^k d$。代入
+\[
+s_0(c\,d)=\frac{c^2(\Delta^2d)^2}{c^2\,\Delta^3d\cdot\Delta d}=s_0(d).
+\]
+分子二次、分母二次，$c^2$ 上下抵消。
+\end{proof}
+
+\begin{theorem}[虚值分支的 $s_0$ 与实值分支严格同值]\label{thm:imaginary}
+设 $d(t)$ 属实值分支，$i\,d(t)$ 属虚值分支（$\Xi$ 变号）。则
+\[
+s_0(i\,d)=s_0(d)=\frac{\alpha-1}{\alpha-2}.
+\]
+因此 $s_0$ 是分支不变量：单凭 $s_0$ 无法区分实值分支与虚值分支。
+\end{theorem}
+\begin{proof}
+由引理~\ref{lem:homog}，取 $c=i$ 得 $s_0(i\,d)=s_0(d)$。再由命题~\ref{prop:s0-alpha} 得 $s_0(d)=(\alpha-1)/(\alpha-2)$。
+\end{proof}
+
+\begin{remark}[$s_0$ 作为分支不变量的边界]\label{rem:imaginary-limit}
+定理~\ref{thm:imaginary} 说明：$s_0$ 在分支间不改变——它不携带实/虚分支的区分信息。这是比值的固有代价：$s_0$ 的分子分母各含 $i^2=-1$，相消。分支信息由 $\Delta_2 n$ 自身的相位（实值 vs.\ 虚值）或 $\Delta^j d$ 的相位结构携带——要读出分支信息，需要别的量（比如 $\Delta^3d$ 本身的相位），不是 $s_0$。
+\end{remark}
+
+\begin{remark}[连续过渡与有限 $h$ 的差异]\label{rem:discrete-diff}
+在 $t^*$ 附近，$d=\sqrt{t^2-4}$ 与 $i\sqrt{4-t^2}$ 对应的 $s_0$ 都趋于 $1/3$（$\alpha=1/2$ 的情形，即三次方反比）；有限 $h$ 下两分支的 $s_0$ 相差 $O(h^2)$，是离散化差，不是本质差。对幂律型（定理~\ref{thm:rigid}、\ref{thm:nonsmooth}），$s_0$ 在虚值分支上与实值分支严格同值。
+\end{remark}
+
+\section{无解区的延拓结构}\label{sec:extension}
+
+本节给出一组延拓结构条目，与第~\ref{sec:separation}--\ref{sec:imaginary}~节的具体定理并列。
+
+\begin{remark}[全局恒等式]\label{rem:global}
+恒等式 $(\Delta_2 n)^2=\Xi(\alpha,\beta)$ 对参数空间全体成立，无论 $\Xi>0$、$\Xi=0$、$\Xi<0$。任一点处的 $\Delta_2 n$ 值满足同一全局方程，单点读数即定出判别式全域约束。
+\end{remark}
+
+\begin{remark}[分支点 jet 的定位]\label{rem:jet}
+在 $\Xi=0$（分支点）处，$\Delta_2 n=\sqrt\Xi$ 的展开\textbf{不存在固定系数的普适半整数级数}；系数完全由 $\Xi$ 沿过分支点的参数方向 $u$ 的局部展开决定。设 $\Xi=c\,u+O(u^2)$，$u$ 为过分支点的参数方向（如 $u=\beta-\beta^*(\alpha)$），则
+\[
+\Delta_2 n=\sqrt{c}\,u^{1/2}\Bigl(1+\frac{d}{2c}u+O(u^2)\Bigr)
+=\sqrt{c}\,u^{1/2}+\frac{d}{2\sqrt{c}}\,u^{3/2}+\cdots,
+\]
+其中 $d$ 是 $\Xi$ 沿 $u$ 的二阶系数。$u>0$ 段给实支，$u<0$ 段给虚支（$\sqrt{c}\,|u|^{1/2}i$），故这一条半整数级数就同时记下两支承同一个系数——跨支衔接由 $u^{1/2}$ 的单一系数承担。
+
+若 $\Xi$ 在分支点有\textbf{二阶零}（$c=0$），半整数展开退化：$\sqrt\Xi=\sqrt{d}\,|u|$，只剩整数幂，此时“jet”没有半整数层，跨支由 $|u|$ 的折点承担——这也是前面非光滑读数 $s_0(0)$ 会跳出 $(\alpha-1)/(\alpha-2)$ 的原因（$\gamma=1/2$ 对应 $c=0$ 的退化）。
+
+系数由 $\Xi$ 沿 $u$ 的展开唯一决定（Newton--Puiseux）。\textbf{分支点 jet 只作用于分支点}，记录跨区衔接；它不是在某参数点对 $s_0$ 或 $\Xi$ 做 Taylor 逼近，也不记录完整路径信息。若要读取路径信息，需要把 $\Delta_2 n$ 放到二值覆盖空间上计算环绕数，属于展望性结构。
+\end{remark}
+
+\begin{principle}[延拓上同调的定位]\label{pri:cohomology}
+无解区 $\Xi<0$ 没有“解”可计数，但有延拓结构可测量：零点差分沿层方向延拓时，层与层能否拼接、拼接障碍是否为零、障碍的维数与阶数。上同调群是这些障碍的登记表。$H^k\ne0$ 读作“$k$ 维延拓受阻”。具体计算见附录~\ref{app:cohomology-calc}（二次族：$H^0=0$、$H^1=\mathbb{R}$，后者即“符号位”一维延拓障碍）。
+\end{principle}
+
+\section{虚零点解：阶与支}\label{sec:vz}
+
+本节承第~\ref{sec:extension}~节的延拓定位，给出一组\textbf{定义性}条目，登记“无解处的解型对象”，与第~\ref{sec:tower}--\ref{sec:imaginary}~节的读数并列。
+
+\subsection{形式门槛}
+
+\begin{principle}[参数层的形式门槛]\label{pri:linear-gate}
+参数层 $k=0$ 仅对\textbf{线性函数} $F(x)=ax+b$（$a,b\in\mathbb R$）开放。对任何非线性 $F$（如 $|x|$、$x^2$、$\sin x$），无论是否存在非线性改写 $G$ 使 $G(x)=c$ 与 $F(x)=c$ 同像同值，或是否存在形式改写使 $F(x)=c$ 写成 $ax+b=c$ 的形式（如 $|x|=-1$ 写成 $0\cdot x=-1$），$k=0$ 均不适用。非线性函数的 $k\ge1$ 判定照常（像支、轴支、洞型、像锁死）。
+
+\textbf{判据的形式}：$F$ 是否为线性形，由 $F$ 的函数表达式判定，不由 $F(x)=c$ 的像或目标值判定。$F$ 是线性形 $\iff$ 存在 $a,b\in\mathbb R$ 使对所有 $x$，$F(x)=ax+b$。
+\end{principle}
+
+\textbf{禁止形式改写}：不许通过修改 $F$ 的表达式来凑 $n$（如 $|x|=-1$ 写成 $0\cdot x=-1$）；不许通过保像保值的非线性改写来伪装成参数层（如 $x^2=-1$ 与 $|x|=-1$ 同像同值但都不是线性形）。两者合起来：\textbf{参数层的入口只有一个——$F$ 的表达式本身是线性形 $ax+b$ 且 $a=0$。}
+
+\subsection{虚零点解定义}
+
+\begin{definition}[虚零点解]\label{def:vz}
+设 $F$ 定义在域 $\mathbb K$ 上、取值于 $\mathbb R$，$\operatorname{im}F$ 为其像，目标 $c\in\mathbb R$。若 $F(x)=c$ 在 $\mathbb K$ 上无解，但存在\textbf{一次单步外延}——域维 $\mathbb R\to\mathbb C$，或值维反射 $c\mapsto-c$——使方程在延拓后有精确解，则称这些解为 $c$ 的\textbf{虚零点解}，记 $\mathrm{VZ}(F,c)$。
+单步外延的方向给出子类：落在值维者称\textbf{像支}，落在域维者称\textbf{轴支}。“虚”只指一件事——\textbf{原对象上不可及}；像／轴是它的子类，不是两个概念。
+\end{definition}
+
+\subsection{阶的定义}
+
+\begin{definition}[虚零点解的阶]\label{def:order}
+记第 $k$ 阶外延后的像为 $\operatorname{im}_kF$（$\operatorname{im}_0F=\operatorname{im}F$），并记参数层内禀值 $n:=C-b$（方程可写成 $a\,x=n$ 且 $a=0$ 时的零点差分值）。定义
+\[
+k(v):=\min\Bigl\{k\ge0:\ c\in\operatorname{im}(F;E_1,\dots,E_k)\Bigr\},
+\]
+其中 $E_j$ 是单步外延（反射或复化），$k=0$ 时要求 $c\in\operatorname{im}_0F$ 且（若为线性参数层方程）$c=n$。
+\end{definition}
+
+\textbf{修法 A 约定}：$n$ 只对线性参数层方程 $a=0,\ ax+b=C$ 适用；对非线性方程 $F(x)=c$，定义~\ref{def:order} 中的 $n$ 项略去，$k=0$ 要求 $c\in\operatorname{im}_0F$，反射与复化均计为 $k\ge1$。禁止对 $F$ 作形式改写以凑出 $n$（如把 $|x|=-1$ 写成 $0\cdot x=-1$）。
+
+\subsection{像链判据}
+
+\begin{criterion}[像链判据]\label{cri:image-chain}
+$\mathrm{VZ}(F,c)\ne\varnothing$ 当且仅当存在单步外延链 $E_1,\dots,E_k$（$k\le2$）使 $c\in\operatorname{im}(F;E_1,\dots,E_k)$；此时 $\mathrm{VZ}(F,c)=F^{-1}(c')$，$c'$ 为该链下 $c$ 的原像。
+\end{criterion}
+
+\subsection{阶只取四个值}
+
+\begin{remark}[阶只取 $0,1,2,\infty$]\label{rem:four-orders}
+单步外延只有两种：反射 $c\mapsto-c$（对合，两次回原位）与复化 $\mathbb R\to\mathbb C$（幂等，两次不改变像）。故外延链可约化为至多两步组合：
+\begin{itemize}
+\item $k=0$：参数层已接住；
+\item $k=1$：反射或复化单独一步；
+\item $k=2$：反射与复化合用；
+\item $k=\infty$：像锁死，无论多少步外延都不可达。
+\end{itemize}
+因此阶只取 $0,1,2,\infty$——对合两步回原位，扩张两步不改变像，链可约化为至多两步组合。
+\end{remark}
+
+\subsection{五类样本表}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{1.6cm}p{4.2cm}p{3.0cm}p{0.9cm}p{3.6cm}}
+\toprule
+类别 & 判据 & 虚零点解 & 阶 & 读数／样本 \\
+\midrule
+参数层 & $a=0,\ n=C-b\ne0$（线性形） & 值层解 $n$ & $0$ & $\Delta^1n=0$，塔在 $k=1$ 精确停；样本 $0\cdot x=5$ \\
+像支 & $c\notin\operatorname{im}F$ 而 $\lvert c\rvert\in\operatorname{im}F$ & $F^{-1}(\lvert c\rvert)$ & $1$ & $\Delta_2 n=\sqrt{\Xi}=2\lvert c\rvert$；障碍为符号位（1 bit）；样本 $\lvert x\rvert=-1$ \\
+轴支 & $\lvert c\rvert$ 越出量程且复化扩张像 & 虚平移 $x_0+i\,t_{\min}$ & $1$ & $t_{\min}\sim(2\varepsilon)^{1/2}$，$s_0\to1/3$；样本 $\sin x=1+\varepsilon$ \\
+洞型 & 值域非区间，$\lvert c\rvert$ 落洞内 & 需二阶（反射+复化） & $2$ & 洞位与洞宽；样本 $1/(1+e^x)=1$ \\
+像锁死 & $\lvert c\rvert$ 永不可达，反射复化均无效 & 不给解 & $\infty$ & 只登记；样本 $1/x=0$ \\
+\bottomrule
+\end{tabular}
+\caption{虚零点解五类：参数层、像支、轴支、洞型、像锁死。阶只取 $0,1,2,\infty$}
+\label{tab:vz}
+\end{table}
+
+\begin{remark}[阶 $0$ 的标准样本：$0\cdot x=5$]\label{rem:order0}
+取 $b=0,\ C=5$，方程 $0\cdot x=5$：变量层无解，值层解为 $n=C-b=5$。差分塔 $\Delta^0n=5$、$\Delta^1n=0$，其后恒零——\textbf{在 $k=1$ 精确停}，属注~\ref{rem:stop-open} 所说 $q=1$ 吸收型的最干净实例。其阶 $k(v)=0$：不需要任何外延，参数层已接住（线性形 $ax+b$ 且 $a=0$）。
+\end{remark}
+
+\begin{remark}[像支的标准样本：$\lvert x\rvert=-1$]\label{rem:vz-image}
+$\operatorname{im}\lvert\cdot\rvert=[0,\infty)$，$c=-1$，$\lvert c\rvert=1\in\operatorname{im}$，轨道 $\{-1,1\}$ 与像交于单点 $1$。故 $\mathrm{VZ}=\{\pm1\}$，此即镜像方程 $\lvert x\rvert=1$ 的解。镜像方程平方化为 $x^2-1=0$，$\Xi=4$，故 $\Delta_2 n=\sqrt{\Xi}=2=2\lvert c\rvert$，与双根间距 $|1-(-1)|=2$ 一致。障碍为一维符号位：只缺符号，不缺模。
+$|x|=-1$ 不是线性形，$k=0$ 不适用（形式门槛）；不是保像保值的非线性改写能伪装成参数层的——$x^2=-1$ 同样不是线性形，同样归像支。
+\end{remark}
+
+\begin{remark}[轴支的标准样本：$\sin x=1+\varepsilon$]\label{rem:vz-axis}
+$\operatorname{im}\sin=[-1,1]$，$\lvert c\rvert=1+\varepsilon>\sup\operatorname{im}$，模不可达，像支失效。复化后
+\[
+\sin\!\Bigl(\frac\pi2+it\Bigr)=\cosh t,\qquad t_{\min}=\operatorname{arcosh}(1+\varepsilon)=\sqrt{2\varepsilon}\Bigl(1-\tfrac{\varepsilon}{12}+\cdots\Bigr).
+\]
+数值：$t_{\min}/\sqrt{2\varepsilon}=0.999169,\,0.999992,\,1.000000,\,1.000000$（$\varepsilon=10^{-2},10^{-4},10^{-6},10^{-8}$），半次幂。对序列 $d(\varepsilon)=\operatorname{arcosh}(1+\varepsilon)$ 算 $s_0$：$h=10^{-3},10^{-4},10^{-5}$ 给 $0.4829,\,0.3630,\,0.3368$，收敛到 $1/3$——即力律表~\ref{tab:force} 中 $\alpha=1/2$、三次方反比折点 A$_1$ 的值。
+\end{remark}
+
+\begin{remark}[洞型标准样本：$1/(1+e^x)=1$]\label{rem:vz-hole}
+$F(x)=1/(1+e^x)$，$\operatorname{im}F=(0,1)$，端点 $1$ 取不到（须 $e^x=0$）。取 $c=1$：$1\notin(0,1)$。逐步检验：
+\begin{itemize}
+\item 参数层 $k=0$：非线性，不适用；
+\item 反射 $c\mapsto-1$：$-1\notin(0,1)$，失败；
+\item 复化 $\operatorname{im}_{\mathbb C}F=\mathbb C\setminus\{0,1\}$：$1$ 仍不在其中，单独一步失败；
+\item \textbf{反射+复化}（$k=2$）：$1/(1+e^z)=-1\iff e^z=-2\iff z=\ln2+i(\pi+2m\pi)$，成功。
+\end{itemize}
+故 $k(v)=2$，$\mathrm{VZ}=\{\ln2+i(\pi+2m\pi)\}$。实轴上渐近逼近端点却取不到、复化后落到镜像目标，正是洞型。
+\end{remark}
+
+\begin{remark}[像锁死样本：$1/x=0$]\label{rem:vz-lock}
+$F(x)=1/x$，$\operatorname{im}_{\mathbb C}(1/z)=\mathbb C\setminus\{0\}$，$0$ 永远打不到，反射与复化均无效。$k=\infty$，只登记不解。它是像锁死，不是洞型：像在 $0$ 处不断开，是 $0$ 被整体锁死。
+\end{remark}
+
+\begin{principle}[分类全域，求解分层]\label{pri:class-total}
+给定 $F$ 与 $c$，障碍类型由 $\operatorname{im}F$ 与 $c$ 的关系唯一决定，故\textbf{一切无解都可登记入表~\ref{tab:vz} 的一格}；除像锁死外，其余四类（参数层、像支、轴支、洞型）都给出虚零点解。
+\end{principle}
+
+\begin{remark}[多项式与代数基本定理]\label{rem:fta}
+对非常数多项式，一步复化即得 $\operatorname{im}_1F=\mathbb C$，故任何目标 $c\in\mathbb C$ 都能在阶 $1$ 接上。这是代数基本定理的直接推论；零点差分在此登记“阶 $=1$”。
+\end{remark}
+
+\section{讨论}\label{sec:discussion}
+
+\subsection{本文建立的内容}
+
+\begin{enumerate}
+\item 零点差分的两层定义（参数层 $n=C-b$、判别式层 $\Delta_2 n=\sqrt\Xi$），以及特例吻合 $d=\sqrt\delta$（命题~\ref{prop:unify}）；附录~\ref{app:functor} 给出保层函子存在当且仅当 $\Delta_2 n_i=cn_i+d$，一般族无保层函子，其障碍可读；
+\item 以差分塔定义零点内部分层，给出四条差分演算性质，作为内部量的载体；
+\item 内/外判据，区分零点处有定义的量与只在外部成立的量；内部入口在 $a=0$ 处的 $n=C-b$，分支点参照在 $\Xi=0$；
+\item 层数良定义性的精确判据（定理~\ref{thm:unique}），基于 PZ 的精确 iff；
+\item 光滑分离 $s_0=(\alpha-1)/(\alpha-2)$ 刚性（定理~\ref{thm:rigid}）；
+\item 非光滑分离 $s_0$ 依赖双参数对齐 $(\theta,i_0)$（定理~\ref{thm:nonsmooth} + 注~\ref{rem:alignment}）；$\alpha=2/3$ 固定时，光滑给 $1/4$，对齐格给 $0.5355$，半格给 $0.4020$，变号格给 $-0.1748$（推论~\ref{cor:independent}）；
+\item 虚值分支上 $s_0(i\,d)=s_0(d)$（定理~\ref{thm:imaginary}）——$s_0$ 是分支不变量，分支信息由 $\Delta_2 n$ 的相位携带；
+\item 虚零点解五类（表~\ref{tab:vz}），阶只取 $0,1,2,\infty$；形式门槛原则~\ref{pri:linear-gate} 界定参数层入口；除像锁死外四类都给出虚零点解；
+\item 延拓结构：全局恒等式 $(\Delta_2 n)^2=\Xi$、分支点 jet、延拓上同调（二次族 $H^0=0$、$H^1=\mathbb R$，附录~\ref{app:cohomology-calc}）、代数族半整数约束（附录~\ref{app:algebraic}）。
+\end{enumerate}
+
+\subsection{定位}
+
+本文与经典\textbf{互照}。全文遵循原则~\ref{pri:extend}：经典工具一概可用，一律延拓使用。
+
+\begin{itemize}
+\item \textbf{内部侧}：零点差分的分层（第~\ref{sec:tower}~节）、内/外判据（第~\ref{sec:internal}~节）、层数唯一性判据（第~\ref{sec:criterion}~节）；
+\item \textbf{外部侧（经典侧）}：分离动力学的力律幂次（表~\ref{tab:force}）、$s_0$ 的光滑刚性（定理~\ref{thm:rigid}）、$s_0$ 的非光滑对齐依赖（定理~\ref{thm:nonsmooth} + 注~\ref{rem:alignment}）、$s_0$ 的分支不变性（定理~\ref{thm:imaginary}）；
+\item \textbf{解型对象侧}：虚零点解五类（第~\ref{sec:vz}~节，表~\ref{tab:vz}），阶只取 $0,1,2,\infty$；
+\item \textbf{延拓结构侧}：函子障碍与 Puiseux 半整数幂（附录~\ref{app:functor}、\ref{app:algebraic}）、二次族上同调（附录~\ref{app:cohomology-calc}）。
+\end{itemize}
+
+两侧由命题~\ref{prop:unify} 在 $d=\sqrt\delta$ 处登记数值吻合，并列而不混用。
+
+\subsection{继续研究的方向}\label{sec:future}
+
+\begin{enumerate}
+\item \textbf{函子障碍的函子}：保层函子存在当且仅当 $\Delta_2 n_i=cn_i+d$（定理~\ref{thm:functor}）；一般曲线--直线族不满足（推论~\ref{cor:functor-obstruction}），其障碍——Puiseux 幂次（定理~\ref{thm:puiseux}）、分支点阶、上同调类（附录~\ref{app:cohomology-calc}）、对齐依赖（定理~\ref{thm:nonsmooth}）——是可读的内部结构。下一步：这些障碍读数之间是否有函子性的关系？是否存在弱函子（不保层但保障碍）？是否存在特定子族使障碍退化为零（函子恢复）？
+\item \textbf{非光滑性的几何实现}：由定理~\ref{thm:puiseux}，代数族的 Puiseux 幂次全为半整数，$\gamma\in\frac12\mathbb Z$；$\gamma=2/3$ 不可由代数族产生（推论~\ref{cor:gamma23}），$\gamma=1/2$ 可（注~\ref{rem:gamma12}）。下一步：是否存在非代数但自然的几何参数化产生 $\gamma=2/3$？
+\item \textbf{对齐无关的不变量}：$s_0$ 依赖双参数对齐；下一步：构造对齐无关、且仍能区分平滑性的不变量。
+\item \textbf{$s_0$ 的高阶推广}：$s_1,s_2,\dots$ 在高阶非光滑时的独立信息。
+\item \textbf{分支信息的独立读数}：$s_0$ 是分支不变量；下一步：分支信息如何由 $\Delta^jd$ 的相位结构独立读出？
+\item \textbf{延拓上同调的一般计算}：附录~\ref{app:cohomology-calc} 算出二次族 $H^0=0$、$H^1=\mathbb R$；下一步：更一般的曲线--直线族上同调计算。
+\item \textbf{停层判据}：$\Delta^k$ 可无限剥下；局部读数（$s_0$）自带停点，全局读数（层数、周期、路径）需先声明停层。下一步：停层是否依读数而定、是否存在一致停层。\label{item:stop}
+\item \textbf{路径信息的二值覆盖结构}：分支点 jet 只记录局部衔接；下一步：将 $\Delta_2 n$ 放到二值覆盖空间计算环绕数，读取分离路径全局信息。
+\item \textbf{洞型的二阶外延}：$1/(1+e^x)=1$ 是唯一标准样本；下一步：二阶外延的一般构造与唯一性。
+\end{enumerate}
+
+\section{结论}\label{sec:conclusion}
+
+本文以零点差分为统一坐标，建立了一个与经典互照的读数系统。核心可核验结果有六：
+
+\begin{enumerate}
+\item \textbf{两层定义与一个特例吻合}（定义~\ref{def:param}、\ref{def:disc}，命题~\ref{prop:unify}）：$d=\sqrt\delta$ 是特例数值吻合，为强识别（函子）铺路；附录~\ref{app:functor} 证明一般族保层函子不存在，其障碍可读；
+\item \textbf{内/外判据与层数良定义性}（判据~\ref{cri:internal}，定理~\ref{thm:unique}）：$\Delta^k n_i$ 是内部量，$x=n/a$ 是外部量；层分解唯一 $\iff$ 探针非几何交错（PZ 精确 iff）；
+\item \textbf{光滑分离 $s_0$ 刚性}（定理~\ref{thm:rigid}）：$s_0=(\alpha-1)/(\alpha-2)$，$\alpha=2/3$ 给 $1/4$，慢变调制改不了；
+\item \textbf{非光滑分离 $s_0$ 依赖双参数对齐}（定理~\ref{thm:nonsmooth}，注~\ref{rem:alignment}）：$s_0=F(\alpha,\text{光滑性},\theta,i_0)$，对齐格给 $0.5355$、半格给 $0.4020$、变号格给 $-0.1748$；
+\item \textbf{虚值分支 $s_0$ 是分支不变量}（定理~\ref{thm:imaginary}）：$s_0(i\,d)=s_0(d)$，分支信息由 $\Delta_2 n$ 的相位携带；
+\item \textbf{虚零点解五类}（第~\ref{sec:vz}~节）：阶只取 $0,1,2,\infty$；形式门槛原则~\ref{pri:linear-gate} 界定参数层入口；除像锁死外四类都给出虚零点解。
+\end{enumerate}
+
+这些结果的真，是标准计算与构造的真；它们的新，是问题、视角与内容的新。零点差分与经典互照：无解处保留有解信息，外部断裂点是内部入口，差分塔给出内部与外部两侧读数。全文守原则~\ref{pri:extend}——经典工具延拓使用。判定非平凡性的标准是内容，不是证明方式。继续研究的方向见第~\ref{sec:future}~节。
+
+\appendix
+
+\section{力律幂次表（经典奇点理论标准内容）}\label{app:force}
+
+表~\ref{tab:force} 的力律幂次 $p=(\alpha-2)/\alpha$ 是奇点理论标准内容：对 A$_k$ 型奇点，临界指数 $\alpha=1/(k+1)$，$p=(\alpha-2)/\alpha=-(2k+1)$。A$_1$：$\alpha=1/2$，$p=-3$；A$_2$ 线性：$\alpha=1/3$，$p=-5$；A$_2$ 非横截（$t^2$ 参数）：$\alpha=2/3$，$p=-2$。平方反比对应非横截 A$_2$，不是 A$_1$。此表是经典侧标准内容，作本文的外部侧参照。
+
+\section{有解侧对照}\label{app:beyond}
+
+\begin{itemize}
+\item $\Xi>0$：两实交点，$\Delta_2 n=\sqrt\Xi\in\mathbb R$；弹簧势能语义反转为“两根互相排斥”；Puiseux 展开退化为整数幂 Taylor；jet 从“跨区延拓工具”降为“邻域拟合工具”——零件还在，语义全变，且被 Arnold 突变论与经典根分离理论覆盖。
+\item $\Xi=0$：相切，一实解二重。属有解侧，作分支点与极限参照。
+\item 实根间距下界（Mahler 型）：$|z-w|>\sqrt3\,N^{-(N+2)/2}|\mathrm{disc}(P)|^{1/2}\mathrm{M}(P)^{-(N-1)}$——“根间距 $\gtrsim|\Xi|^{1/2}$”已知且更一般，本文的 $S\asymp\sqrt{|\Xi|}$ 是它的一个特例。
+\end{itemize}
+
+\section{函子：存在性定理与一般障碍}\label{app:functor}
+
+\begin{theorem}[函子的存在性条件]\label{thm:functor}
+设 $\mathcal{C}_1$ 为参数层差分塔范畴（对象：序列 $n=(n_i)_{i\in I}$；态射：$\Delta$ 的迭代），$\mathcal{C}_2$ 为判别式层差分塔范畴（对象：序列 $d=(d_i)$ 满足 $d_i^2=\Xi_i$；态射：$\Delta$ 的迭代）。则存在保持层结构的函子 $F:\mathcal{C}_1\to\mathcal{C}_2$（即 $F\circ\Delta=\Delta\circ F$）当且仅当存在常数 $c,d$ 使 $\Delta_2 n_i=c\,n_i+d$ 对所有 $i$ 成立。
+\end{theorem}
+\begin{proof}
+函子性 $F(\Delta n_i)=\Delta F(n_i)$ 即 $F(n_{i+1}-n_i)=F(n_{i+1})-F(n_i)$，故 $F$ 在加法下是群同态。实数序列上的加法群同态必为 $F(x)=cx$；加常数平移得 $F(x)=cx+d$。于是 $F(n_i)=cn_i+d$，而 $F(n_i)$ 须落在 $\mathcal{C}_2$，即 $F(n_i)=\Delta_2 n_i$。反之若 $\Delta_2 n_i=cn_i+d$，定义 $F(n_i):=\Delta_2 n_i$，与 $\Delta$ 显然交换。
+\end{proof}
+
+\begin{corollary}[一般族的障碍]\label{cor:functor-obstruction}
+对曲线--直线族，$\Xi$ 是参数的多项式，$\Delta_2 n=\sqrt{\Xi}$ 在分支点附近是 Puiseux 级数（半整数幂），一般不是参数层 $n=C-b$ 的仿射函数。因此一般曲线--直线族上\emph{不存在}保持层结构的函子。命题~\ref{prop:unify} 的 $d=\sqrt\delta$ 只是特例的数值吻合，是函子研究的接缝。
+\end{corollary}
+
+\begin{remark}[受限函子]\label{rem:restricted-functor}
+若族类满足 $\Xi_i=(cn_i+d)^2$（判别式恰为参数层值的平方仿射），则函子 $F(n_i)=cn_i+d$ 存在且保层。这是函子存在的\emph{最大族类}。
+\end{remark}
+
+\begin{remark}[函子障碍是对象]\label{rem:functor-object}
+定理~\ref{thm:functor} 说“保层函子存在 $\iff$ $\Delta_2 n_i=cn_i+d$”。一般族不满足。这\textbf{不是}“函子研究到此为止”，而是：一般族的 $\Delta_2 n$ 与 $n$ 之间存在一个非仿射的障碍。这个障碍就是 Puiseux 半整数幂（定理~\ref{thm:puiseux}）：$\Delta_2 n=\sqrt{\Xi}$ 在分支点附近是 $u^{1/2}$ 的级数，不是 $n=C-b$ 的仿射函数。障碍本身是可读的：Puiseux 幂次、分支点阶、上同调类、对齐依赖。\textbf{函子不存在，不等于障碍不存在；障碍不存在，不等于障碍没有结构。}这正是原则~\ref{pri:extend} 的用法。
+\end{remark}
+
+\section{代数族实现的半整数约束}\label{app:algebraic}
+
+\begin{theorem}[Puiseux 幂次]\label{thm:puiseux}
+设 $\Xi(u)$ 是参数 $u$ 的多项式，$\Xi(0)=0$，$\Xi\not\equiv0$。则 $\Delta_2 n=\sqrt{\Xi}$ 在 $u=0$ 附近的 Puiseux 展开为 $\Delta_2 n=\sum_{k\ge k_0}c_k u^{k/2}$，$k_0\in\mathbb{Z}_{\ge0}$，即幂次全为半整数。
+\end{theorem}
+\begin{proof}
+$\Xi(u)=u^m\phi(u)$，$m\ge1$ 整数，$\phi(0)\neq0$。则 $\sqrt{\Xi}=u^{m/2}\sqrt{\phi(u)}$，$\sqrt{\phi(u)}$ 在 $u=0$ 解析，展开为整数幂级数。故 $\sqrt{\Xi}$ 的幂次为 $m/2+k$，全为半整数。
+\end{proof}
+
+\begin{corollary}[$\gamma=2/3$ 不可由代数族实现]\label{cor:gamma23}
+$d=|t-t^*|^\gamma\sim u^\gamma$ 要求 $\gamma\in\frac12\mathbb{Z}$。$\gamma=2/3$ 不满足，故定理~\ref{thm:nonsmooth} 的非光滑构造\emph{不能}由代数曲线--直线族的判别式产生——它需要非代数参数化。这是构造的固有限制。
+\end{corollary}
+
+\begin{remark}[$\gamma=1/2$ 的代数实现]\label{rem:gamma12}
+$y=x^2+1$ 与 $y=tx$ 在 $t=2$ 附近：$\delta=t^2-4\sim4u$（$u=t-2$），$d=\sqrt\delta\sim2\sqrt u$，$\gamma=1/2$。这是唯一可用代数族实现的非光滑指数。
+\end{remark}
+
+\section{二次族的延拓上同调计算}\label{app:cohomology-calc}
+
+\begin{proposition}[二次族的延拓上同调]\label{prop:h0h1}
+取 $y=x^2+1$ 与 $y=tx$，参数空间 $B=\mathbb R$，判别式簇 $\Sigma=\{t=\pm2\}$，无解区 $B_{\rm ns}=(-2,2)$。设 $\mathcal L$ 为 $B\setminus\Sigma$ 上的局部系统（纤维为两根，单值性为交换）。则
+\[
+H^0(B\setminus\Sigma;\mathcal{L})=0,\qquad
+H^1(B\setminus\Sigma;\mathcal{L})=\mathbb R.
+\]
+\end{proposition}
+\begin{proof}
+$B\setminus\Sigma$ 有三个连通分支 $(-\infty,-2)$、$(-2,2)$、$(2,\infty)$。单值性由绕 $\pm2$ 的环路生成，作用为交换两根（$S_2$ 的符号表示）。
+
+$H^0$：全局截面要求在每个分支上取常值且跨越 $\pm2$ 连续；交换作用没有非零不变向量，故 $H^0=0$。
+
+$H^1$：单值性群由两个交换生成，但复合（绕两圈）为恒等，故群为 $\mathbb Z_2$。群上同调 $H^1(\mathbb Z_2;\mathbb R_-)=\operatorname{Hom}(\mathbb Z_2,\mathbb R_-)=\mathbb R$。
+\end{proof}
+
+\begin{remark}[读法]\label{rem:cohomology-read}
+$H^0=0$ 读作“无解区没有全局连续实截面”（两根在 $\pm2$ 处交换，无法连续拼接）；$H^1=\mathbb R$ 读作“存在一个一维延拓障碍，即符号位”——这正是原则~\ref{pri:cohomology}“$H^k\ne0$ 读作 $k$ 维延拓受阻”的具体实例：$H^1=\mathbb R$ 即“一维（符号位）延拓受阻”。
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{PZ} Petkov\v{s}ek, M., Zakraj\v{s}ek, H. Solving Linear Recurrence Equations with Polynomial Coefficients. In: Schneider, C., Bl\"umlein, J., Paule, P. (eds.) \emph{Computer Algebra in Quantum Field Theory: Integration, Summation and Special Functions}, Texts and Monographs in Symbolic Computation, pp.~259--284. Springer, Wien (2013). DOI: 10.1007/978-3-7091-1616-6\_11. Zbl 1312.65212. 预印本：\texttt{users.fmf.uni-lj.si/petkovsek/PetZakPreprint.pdf}。本文所用精确 iff（“$a$ 与 $1/a$ 同时 C-recursive $\iff$ $a$ 是一个或多个几何序列的交错”）为该文第~2~节（C-recursive sequences）的定理~4；C-recursive 的定义为同节定义~1。\emph{定稿前请对照正式版第~259--284~页复核定理编号与页码}。
+\bibitem{PZ2} Petkov\v{s}ek, M., Zakraj\v{s}ek, H. 关于 C-recursive 序列最小零化子与 d'Alembertian/Liouvillian 闭包性质的相关工作，见 \emph{On d'Alembertian and Liouvillian Sequences}（报告，Limoges, 2015）及同文 Liouvillian = d'Alembertian 交错的交替刻画（该刻画原始出处：Reutenauer, C., Electron. J. Comb. 19(3), P36, 2012）。
+\bibitem{LarsonTaft} Larson, R.G., Taft, E.J. The Hadamard inverse of a linearly recursive sequence. \emph{Aequationes Math.}（单变量情形的 Hadamard 可逆性刻画：各项非零且最终为几何序列的交错）。\emph{定稿前请核对卷期页码}。
+\bibitem{HadamardMult} Hadamard invertibility of linearly recursive sequences in several variables. \emph{J. Algebra}（1995）。多变量推广；单变量情形引 Larson--Taft。
+\bibitem{Reutenauer} Reutenauer, C. \emph{Free Lie Algebras}. Oxford University Press, 1993.
+\bibitem{Arnold} Arnold, V.I., Gusein-Zade, S.M., Varchenko, A.N. \emph{Singularities of Differentiable Maps}, Vol.~I. Birkh\"auser, 1985.
+\bibitem{Thom} Thom, R. \emph{Structural Stability and Morphogenesis}. Benjamin, 1972.
+\bibitem{Graham} Graham, R.L., Knuth, D.E., Patashnik, O. \emph{Concrete Mathematics}. 2nd ed., Addison-Wesley, 1994.
+\bibitem{Mahler} 根分离（root separation）不等式的经典来源为 Mahler, K. 关于代数数逼近与多项式判别式的工作；形如 $|z-w|>\sqrt3\,N^{-(N+2)/2}|\mathrm{disc}(P)|^{1/2}\mathrm{M}(P)^{-(N-1)}$ 的显式下界属该传统的推论（本文附录仅用它说明“根间距 $\gtrsim|\Xi|^{1/2}$”已知且更一般）。\emph{定稿前请核对原始文献卷期与定理编号}。
+\end{thebibliography}
+
+\end{document}
